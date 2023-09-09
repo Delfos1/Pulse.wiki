@@ -1,3 +1,11 @@
+# Creating Particles in Pulse
+
+Particles in Pulse can be created while creating an emitter, just by writing a name as a string
+`emitter = new pulse_emitter("system","particle")`
+Or you can leave it empty to generate a particle named with the default name as in the config file.
+[WIP]
+
+
 # Function list
 
 ## Basic Properties
@@ -37,6 +45,8 @@ Sets the size of the particle in relative terms ( 1 being the full size of the s
 
 ### set_gravity
 > (_amount,_direction)
+It adds a constantly accelerating force in the direction given (for every step, the _amount value is added to the particle's speed).
+This value is "live", it updates at any point for all live particles. Interestingly, it can push a particle into negative speed (flipping its direction)
 
 ### set_direction
 > (_min,_max,_incr=0,_wiggle=0)
@@ -88,3 +98,13 @@ This function will make the particle last half the life time, and then overwrite
 
 ### set_size_abs
 > (_min,_max,_incr=0,_wiggle=0,_mode=0)
+
+Set the size in pixels instead of relative size like the native GM function. It only works with sprites.
+
+### reset
+It resets ALL basic values to the stored values. You can change every particle's properties by using the built-in GM particle functions, but those values can't be read and won't be stored anywhere.
+
+### prelaunch
+> (_struct)
+**This is a new functionality under test**
+This function is executed for every particle before being created, therefore, you can create any code that transforms the particles in ways that are not contemplated in the basic functions. This is part of a greater plan to have "Dynamic particles".
