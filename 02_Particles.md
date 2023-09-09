@@ -1,7 +1,9 @@
 # Creating Particles in Pulse
 
 Particles in Pulse can be created while creating an emitter, just by writing a name as a string
+ 
 `emitter = new pulse_emitter("system","particle")`
+
 Or you can leave it empty to generate a particle named with the default name as in the config file.
 [WIP]
 
