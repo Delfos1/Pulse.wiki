@@ -1,11 +1,23 @@
+# What are Particles
+
+Particles are the single, individual element that constitutes a particle effect.
+In GM, particles contain all the information required by the effect (life, speed, orientation, direction, etc), not only its visual components (sprite, color, alpha).
+Pulse hi-jacks some of these properties to create more advanced effects. Only a few of these properties can be changed per each emitted particle, while other properties change for every particle (even the once already emitted) at once.
+I will refer to these as "_launch_" and "_live_" properties.
+Any property that has minimum and maximum values is a _launch_ property. Some properties, such as speed, are mixed: The _launch_ state is the starting speed, but the acceleration and the wiggle are _live_.
+
 # Creating Particles in Pulse
 
 Particles in Pulse can be created while creating an emitter, just by writing a name as a string
  
-`emitter = new pulse_emitter("system","particle")`
+`emitter = new pulse_local_emitter("system","particle")`
 
 Or you can leave it empty to generate a particle named with the default name as in the config file.
-[WIP]
+
+You can also create a particle by using
+`particle = pulse_make_particle("particle_name")`
+
+All of these option are analogous and create a particle struct in Pulse's global variable `global.pulse`.
 
 
 # Function list
