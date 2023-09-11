@@ -82,6 +82,7 @@ Transformation helpers are functions that change the basic properties in differe
 ### scale_time
 > (_factor)
 > _factor : factor to which to change the time scale of the particle, relative to the current factor
+
 It changes _Life_, _Speed_ and _Gravity_ so the particle does the same trajectory but at a different time factor (faster or slower), relative to the current time_factor.
 Pulse saves an internal variable time_factor that allows the user to restore the particle to its original value. This also mean that if you half the speed and then half it again, the time_factor will be 0.25.
 If you wish to make the current values the new "normal" values, just set time_factor=1
