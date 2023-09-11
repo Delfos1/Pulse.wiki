@@ -19,7 +19,7 @@ You can also create a particle by using
 
 All of these option are analogous and create a particle struct in Pulse's global variable `global.pulse`.
 To access a particle created with a string only, you can use
-`global.pulse.part_types._particle_name_`
+`global.pulse.part_types.particle_name`
 or 
 `emitter.part_type`
 
