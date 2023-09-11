@@ -18,7 +18,10 @@ You can also create a particle by using
 `particle = pulse_make_particle("particle_name")`
 
 All of these option are analogous and create a particle struct in Pulse's global variable `global.pulse`.
-
+To access a particle created with a string only, you can use
+`global.pulse.part_types._particle_name_`
+or 
+`emitter.part_type`
 
 # Function list
 
