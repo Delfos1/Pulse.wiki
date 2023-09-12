@@ -2,7 +2,7 @@
 
 These are the functions contained within any singular Particle struct. They are used to set different kind of properties. You use them like this:
 
-`particle.set_size([.2,1],3).set_sprite(s_sprite)`
+`particle_local_var.set_size([.2,1],3).set_sprite(s_sprite)`
 
 or
 
@@ -10,7 +10,7 @@ or
 
 or
 
-`system.par_type.set_size([.2,1],3).set_sprite(s_sprite)`
+`emitter.par_type.set_size([.2,1],3).set_sprite(s_sprite)`
 
 ## Basic Properties
 
