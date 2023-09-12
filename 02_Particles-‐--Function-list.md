@@ -1,5 +1,17 @@
 # Function list
 
+These are the functions contained within any singular Particle struct. They are used to set different kind of properties. You use them like this:
+
+`particle.set_size([.2,1],3).set_sprite(s_sprite)`
+
+or
+
+`global.pulse.part_type.particle_name.set_size([.2,1],3).set_sprite(s_sprite)`
+
+or
+
+`system.par_type.set_size([.2,1],3).set_sprite(s_sprite)`
+
 ## Basic Properties
 
 ### set_size
