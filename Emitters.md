@@ -25,3 +25,29 @@ Emitters (so far) only exist referenced inside an instance. Simply removing that
 ` delete emitter`
 
 as explained in the [GameMaker Manual](https://manual.yoyogames.com/GameMaker_Language/GML_Overview/Structs.htm).
+
+## How to emit from emitters
+
+That's the most important question, isn't it?
+
+`emitter.pulse(100,x,y)`
+
+This will create 100 particles, taking [x,y] as the central coordinate for whatever form the emitter has.
+
+Those are the basic concepts, in the next section I will explain Pulse emitters in more depth. If you want to understand why would you choose Pulse over vanilla GM, keep reading!
+
+# In-depth look at emitters
+
+## 01_ Form : the coordinate space where particles are spawned
+
+To differentiate from native GM's "emitter shapes" (and also "particle shapes") I have called this the form of an emitter.
+The form of a Pulse emitter determines the location and implied direction a particle will have.
+There are 3 types of forms:
+1. Ellipse
+This is the most simple form. It consists of a center coordinate (the point of emission), an inner radius and an outer radius.
+For example, a radius of (0,50) would result on a filled circle. A radius of (20,50) is a donut shape. A radius of (50,50) is an outlined circle (or a very thin donut).
+2. Line
+The line form requires establishing a second point, relative to the point of emission. It can also have a radius, which effectively makes this form work as a rectangle of any proportion and angle. You can use a negative inner radius for different effects
+3. Path
+The path form uses a path asset created in GameMaker, either in the IDE or dynamically in code. Again, radius works as the thickness of the line.
+
