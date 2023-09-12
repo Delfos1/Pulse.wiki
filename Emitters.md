@@ -43,11 +43,16 @@ Those are the basic concepts, in the next section I will explain Pulse emitters 
 To differentiate from native GM's "emitter shapes" (and also "particle shapes") I have called this the form of an emitter.
 The form of a Pulse emitter determines the location and implied direction a particle will have.
 There are 3 types of forms:
-1. Ellipse
+1. **Ellipse**
+
 This is the most simple form. It consists of a center coordinate (the point of emission), an inner radius and an outer radius.
 For example, a radius of (0,50) would result on a filled circle. A radius of (20,50) is a donut shape. A radius of (50,50) is an outlined circle (or a very thin donut).
-2. Line
+
+2. **Line**
+
 The line form requires establishing a second point, relative to the point of emission. It can also have a radius, which effectively makes this form work as a rectangle of any proportion and angle. You can use a negative inner radius for different effects
-3. Path
+
+3. **Path**
+
 The path form uses a path asset created in GameMaker, either in the IDE or dynamically in code. Again, radius works as the thickness of the line.
 
