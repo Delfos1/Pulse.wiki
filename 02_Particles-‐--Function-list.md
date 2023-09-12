@@ -49,6 +49,7 @@ Sets the size of the particle in relative terms ( 1 being the full size of the s
 
 ### set_gravity
 > (_amount,_direction)
+
 It adds a constantly accelerating force in the direction given (for every step, the _amount value is added to the particle's speed).
 This value is "live", it updates at any point for all live particles. Interestingly, it can push a particle into negative speed (flipping its direction)
 
