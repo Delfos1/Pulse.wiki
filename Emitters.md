@@ -47,12 +47,31 @@ There are 3 types of forms:
 
 This is the most simple form. It consists of a center coordinate (the point of emission), an inner radius and an outer radius.
 For example, a radius of (0,50) would result on a filled circle. A radius of (20,50) is a donut shape. A radius of (50,50) is an outlined circle (or a very thin donut).
+There is no function associated with making an ellipse, as it is the most basic form, but if for some reason you need to change from other form into an ellipse dynamically at runtime, you can do:
+
+`emitter.form_mode = PULSE_FORM.ELLIPSE`
+
+And you can change its radius with
+
+`emitter.set_radius(0,50) // (inner or minimum radius, outer or maximum radius)`
 
 2. **Line**
 
-The line form requires establishing a second point, relative to the point of emission. It can also have a radius, which effectively makes this form work as a rectangle of any proportion and angle. You can use a negative inner radius for different effects
+The line form requires establishing a second point, relative to the point of emission. It can also have a radius, which effectively makes this form work as a rectangle of any proportion and angle. You can use a negative inner radius for different effects.
+You can set it with
+
+`emitter.form_line(x,y)`
+
 
 3. **Path**
 
 The path form uses a path asset created in GameMaker, either in the IDE or dynamically in code. Again, radius works as the thickness of the line.
+You can set it with
+
+`emitter.form_path(path asset)`
+
+A path can be either in the room, generated at runtime or as an asset.
+In the future, you will be able to use the _speed_ property of the curve to alter the particle in any way you want.
+
+
 
