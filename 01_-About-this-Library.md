@@ -17,7 +17,7 @@ Pulse can also use sprites to determine particle's properties, and use Paths to 
 
 ![Fire Effect](https://i.imgur.com/AzWEh2l.gifv)
 
-![Particles from a Path](https://i.imgur.com/Mtawmuh.gifv)
+![Particles from a Path](https://i.imgur.com/Mtawmuh.gif)
 
 # How to Install
 
