@@ -1,3 +1,4 @@
-![Pulse Logo](https://imgur.com/bEClwB3)
+# **Welcome to the Pulse wiki!**
+![Imgur](https://i.imgur.com/bEClwB3.png)
 
-Welcome to the Pulse wiki!
+
