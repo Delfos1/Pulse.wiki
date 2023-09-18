@@ -11,11 +11,13 @@ alter_direction
 
 set_stencil(__ac_curve,__ac_channel,_channel=-1,_mode=PULSE_STENCIL.EXTERNAL)
 set_tween_stencil(__ac_curve_a,_ac_channel_a,__ac_curve_b,_ac_channel_b,_mode=PULSE_STENCIL.A_TO_B)	
+set_stencil_offset(_offset)
 set_mask(_mask_start,_mask_end)
 set_radius(_radius_internal,_radius_external)
 set_direction_range(_direction_min,_direction_max)	
 even_distrib(_along_u=true,_divisions_u=1,_along_v=true,_divisions_v=1)
-set_transform(_scalex=scalex,_scaley=scaley,_rotation=rotation)
+set_transform(_scalex=scalex,_scaley=scaley)
+
 set_focal_point(_x,_y)
 set_displacement_map(_map)
 set_color_map(_map,_blend=1)
