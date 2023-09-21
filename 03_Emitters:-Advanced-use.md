@@ -166,18 +166,21 @@ For example, this focal point is set to be at the same x as the emitter, but 30 
 You can limit particles to stop at the edge of the form (either outer or inner edge depending on the direction). 
 There are different modes you can use:
 
-* PULSE_TO_EDGE.NONE:
+* **PULSE_TO_EDGE.NONE**:
 Particles **won't** stop at the edge of the form.
-* PULSE_TO_EDGE.LIFE:
+
+* **PULSE_TO_EDGE.LIFE**:
 This will shorten the particle's life in order for it to not go past the form's edge.
-* PULSE_TO_EDGE.SPEED:
+
+* **PULSE_TO_EDGE.SPEED**:
 This will slow the particle's speed in order for it to not go past the form's edge. It won't affect the **acceleration** of the particle, so if the acceleration over life is greater than the speed, particles might still go over the edge.
 
 If you are using a focal point there is the FOCAL variants of these modes, that will ignore the forms edge and instead just use the focal point as reference.
 
-* PULSE_TO_EDGE.FOCAL_LIFE:
+* **PULSE_TO_EDGE.FOCAL_LIFE**:
 This will shorten the particle's life in order for it to not go past the focal point.
-* PULSE_TO_EDGE.FOCAL_SPEED:
+
+* **PULSE_TO_EDGE.FOCAL_SPEED**:
 This will slow the particle's speed in order for it to not go past the focal point. It won't affect the **acceleration** of the particle, so if the acceleration over life is greater than the speed, particles might still go over the focal point.
 
 # 08_ Maps :  Using sprites or surfaces
