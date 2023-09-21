@@ -183,6 +183,11 @@ This will shorten the particle's life in order for it to not go past the focal p
 * **PULSE_TO_EDGE.FOCAL_SPEED**:
 This will slow the particle's speed in order for it to not go past the focal point. It won't affect the **acceleration** of the particle, so if the acceleration over life is greater than the speed, particles might still go over the focal point.
 
+This can be set by:
+
+`emitter.force_to_edge = PULSE_TO_EDGE.FOCAL_LIFE`
+
+
 # 08_ Maps :  Using sprites or surfaces
 
 
