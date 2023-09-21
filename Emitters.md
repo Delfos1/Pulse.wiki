@@ -76,7 +76,7 @@ In the future, you will be able to use the _speed_ property of the curve to alte
 
 ## 02_ Masks
 
-Masks are a property that allows you to select and change dynamically **where **do you want your particles to be generated, within the chosen form.
+Masks are a property that allows you to select and change dynamically **where** you want your particles to be generated, within the chosen form.
 The value they require is normalized, meaning it goes from 0 to 1, and it works only in the **u axis** (or, if you would like to think of a line form that goes from left to right, the x axis).
 
 `emitter.set_mask(0,.5)`
@@ -85,15 +85,17 @@ _(This will make a mask that uses from the start to the middle of the form)_
 
 Here are some GIFs to show how the UV coordinate space works in different forms.
 
+[Examples]
+
 ## 03_ Stencils
 
-"Stencils" are another kind of mask, that acts on the V coordinate. But, instead of trimming the values, they _compress_ the V space. Stencils are set with : 
+"Stencils" are similar to masks, acting on the V coordinate. But, instead of _trimming_ the values, they _compress_ the V space. Stencils are set with : 
 
 `emitter.set_stencil(animation_curve,animation_curve_channel,channel,mode)`
 
 This takes a single channel from an animation curve, which must be limited from 0 to 1. This curve is "stretched over" the form, such as this curve will produce this shape:
 
-[Example]
+![Star Animation Curve](https://i.imgur.com/hdQHdGJ.png)![Star Shape](https://i.imgur.com/xck6IIt.png)
 
 You can assign two different modes to a single stencil: Internal and External, which they apply to either the internal (min) radius or the external (max) radius.
 
