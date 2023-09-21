@@ -1,6 +1,4 @@
-# In-depth look at emitters
-
-## 01_ Form : the coordinate space where particles are spawned
+# 01_ Form : the coordinate space where particles are spawned
 
 To differentiate from native GM's "emitter shapes" (and also "particle shapes") I have called this the form of an emitter.
 The form of a Pulse emitter determines the location and implied direction a particle will have.
@@ -17,6 +15,8 @@ And you can change its radius with
 
 `emitter.set_radius(0,50) // (inner or minimum radius, outer or maximum radius)`
 
+***
+
 2. **Line**
 
 The line form requires establishing a second point, relative to the point of emission. It can also have a radius, which effectively makes this form work as a rectangle of any proportion and angle. You can use a negative inner radius for different effects.
@@ -24,6 +24,8 @@ You can set it with
 
 `emitter.form_line(x,y)`
 
+
+***
 
 3. **Path**
 
@@ -49,7 +51,7 @@ Here are some GIFs to show how the UV coordinate space works in different forms.
 
 [Examples]
 
-## 03_ Stencils
+# 03_ Stencils
 
 "Stencils" are similar to masks, acting on the V coordinate. But, instead of _trimming_ the values, they _compress_ the V space. Stencils are set with : 
 
@@ -65,7 +67,7 @@ A stencil can be moved around the form using the offset property:
 
 `emitter.set_stencil_offset(1)`
 
-### Double and Tween Stencils
+## Double and Tween Stencils
 
 You can also set two stencils by applying stencils to different channels ("a" or "b") and using the mode **PULSE_STENCIL.A_TO_B**. An easier way to do this is using:
 
@@ -77,7 +79,7 @@ if you use either **PULSE_STENCIL.INTERNAL** or **PULSE_STENCIL.EXTERNAL** you c
 
 **stencil_tween** should always be a value between 0 and 1.
 
-## 04_ Distributions
+# 04_ Distributions
 
 Similarly to how you can assign different distributions in GM's emitters, you can do so with Pulses' emitters.
 You have 3 options: **PULSE_RANDOM.RANDOM**(the default), **PULSE_RANDOM.ANIM_CURVE** and **PULSE_RANDOM.EVEN**.
@@ -96,7 +98,7 @@ This will use an animation channel to distribute the particles.
 
 _This animation curve on the V coordinate would approximate a Gaussian distribution. You can see there would be more particles towards the center (0) than towards the edge (1)_
 
-### Distributions for Life and Speed
+## Distributions for Life and Speed
 
 Additionally, you can also set distributions for the Life and Speed properties:
 
@@ -104,7 +106,7 @@ Additionally, you can also set distributions for the Life and Speed properties:
 
 There is no even option for speed or life, only random or animation curve.
 
-### Assigning curves from creation
+## Assigning curves from creation
 
 You can skip these functions and automatically assign curves by making an animation curve asset and adding any or all of the following channels:
 * "v_coord"
@@ -119,10 +121,65 @@ These will automatically get assigned to your emitter.
 _This assigns all the correctly named channels inside anim_curve_asset and gives an outer radius of 50px._
 
 
-## 05_ Direction Range
+# 05_ Direction Range
 
-## 06_ Limit to Edge
+Pulse uses the forms to determine the direction a particle will travel. You can deactivate this behaviour by changing:
 
-## 07_ Maps :  Using sprites or surfaces
+`emitter.alter_direction = false`
 
-## 08_ Forces
+This will use the particle's direction properties instead of Pulse's. The default can also be changed in the script **"Pulse_Default_config"**.
+
+A particle by default will have a direction 0 , or equal to the [normal](https://en.wikipedia.org/wiki/Normal_(geometry)). The normal is a direction perpendicular to the surface. The transversal is the direction going along the surface.
+The normal is determined by the form.
+
+It is possible to give a range of min and max directions to the emitter by using:
+
+`emitter.set_direction_range(180)`
+
+In this example, the particles direction is set to be the opposite of the normal, so the particles will travel towards the center of the emitter.
+[Example]
+
+`emitter.set_direction_range(85,95)`
+
+In this other example, particles will travel along the form (which is to say, for example, following the direction of a line, instead of coming from it) within a 10 degrees range.
+[Example]
+
+# 06_ Focal Points
+
+If you want your particles to travel to or from a point other than the forms center, you can set a focal point:
+
+`emitter.set_focal_point(x,y)`
+
+The focal point coordinates are relative to the emitter.
+Focal points are activated immediately when the focal point is different than (0,0).
+
+`emitter.set_focal_point(0,-30)`
+
+`emitter.set_direction_range(180)`
+
+For example, this focal point is set to be at the same x as the emitter, but 30 pixels above it. Because the direction range is opposite to the normal, the particles will travel from wherever they are created towards the focal point.
+
+# 07_ Limit to Edge
+
+You can limit particles to stop at the edge of the form (either outer or inner edge depending on the direction). 
+There are different modes you can use:
+
+* PULSE_TO_EDGE.NONE:
+Particles **won't** stop at the edge of the form.
+* PULSE_TO_EDGE.LIFE:
+This will shorten the particle's life in order for it to not go past the form's edge.
+* PULSE_TO_EDGE.SPEED:
+This will slow the particle's speed in order for it to not go past the form's edge. It won't affect the **acceleration** of the particle, so if the acceleration over life is greater than the speed, particles might still go over the edge.
+
+If you are using a focal point there is the FOCAL variants of these modes, that will ignore the forms edge and instead just use the focal point as reference.
+
+* PULSE_TO_EDGE.FOCAL_LIFE:
+This will shorten the particle's life in order for it to not go past the focal point.
+* PULSE_TO_EDGE.FOCAL_SPEED:
+This will slow the particle's speed in order for it to not go past the focal point. It won't affect the **acceleration** of the particle, so if the acceleration over life is greater than the speed, particles might still go over the focal point.
+
+# 08_ Maps :  Using sprites or surfaces
+
+
+
+# 09_ Forces
