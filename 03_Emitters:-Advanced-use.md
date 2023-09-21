@@ -81,6 +81,8 @@ if you use either **PULSE_STENCIL.INTERNAL** or **PULSE_STENCIL.EXTERNAL** you c
 
 # 04_ Distributions
 
+## Distributions for U and V
+
 Similarly to how you can assign different distributions in GM's emitters, you can do so with Pulses' emitters.
 You have 3 options: **PULSE_RANDOM.RANDOM**(the default), **PULSE_RANDOM.ANIM_CURVE** and **PULSE_RANDOM.EVEN**.
 
