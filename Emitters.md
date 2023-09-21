@@ -101,11 +101,63 @@ A stencil can be moved around the form using the offset property:
 
 `emitter.set_stencil_offset(1)`
 
+### Double and Tween Stencils
+
+You can also set two stencils by applying stencils to different channels ("a" or "b") and using the mode **PULSE_STENCIL.A_TO_B**. An easier way to do this is using:
+
+`set_tween_stencil(animation_curve_a,animation_curve_channel_a,animation_curve_b,animation_curve_channel_b,mode)`
+
+if you use either **PULSE_STENCIL.INTERNAL** or **PULSE_STENCIL.EXTERNAL** you can tween between the shapes by using
+
+`emitter.stencil_tween=.5`
+
+**stencil_tween** should always be a value between 0 and 1.
+
 ## 04_ Distributions
+
+Similarly to how you can assign different distributions in GM's emitters, you can do so with Pulses' emitters.
+You have 3 options: **PULSE_RANDOM.RANDOM**(the default), **PULSE_RANDOM.ANIM_CURVE** and **PULSE_RANDOM.EVEN**.
+
+You set U and V coordinates separately with the functions `set_distribution_u` and `set_distribution_v`, like this:
+
+`emitter.set_distribution_u(PULSE_RANDOM.EVEN,10)`
+
+This will distribute particles evenly spaced in 10 rows/columns.
+
+`emitter.set_distribution_u(PULSE_RANDOM.ANIM_CURVE,[anim_curve_asset,"channel_name"])`
+
+This will use an animation channel to distribute the particles.
+
+![Simil Gaussian Distribution](https://i.imgur.com/Ce6bsBi.png)
+
+_This animation curve on the V coordinate would approximate a Gaussian distribution. You can see there would be more particles towards the center (0) than towards the edge (1)_
+
+### Distributions for Life and Speed
+
+Additionally, you can also set distributions for the Life and Speed properties:
+
+`set_distribution_speed(_mode,anim_curve_asset,"channel_name")`
+
+There is no even option for speed or life, only random or animation curve.
+
+### Assigning curves from creation
+
+You can skip these functions and automatically assign curves by making an animation curve asset and adding any or all of the following channels:
+* "v_coord"
+* "u_coord"
+* "speed"
+* "life"
+
+These will automatically get assigned to your emitter.
+
+`emitter = new pulse_local_emitter("system_name","particle_name",50,anim_curve_asset)`
+
+_This assigns all the correctly named channels inside anim_curve_asset and gives an outer radius of 50px._
+
 
 ## 05_ Direction Range
 
-## 06_ Form Culling
+## 06_ Limit to Edge
 
 ## 07_ Maps :  Using sprites or surfaces
 
