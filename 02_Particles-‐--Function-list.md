@@ -10,7 +10,7 @@ or
 
 or
 
-`emitter.par_type.set_size([.2,1],3).set_sprite(s_sprite)`
+`emitter.part_type.set_size([.2,1],3).set_sprite(s_sprite)`
 
 ## Basic Properties
 
