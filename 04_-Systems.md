@@ -73,3 +73,4 @@ This is an idea on how to do delta time while using GM's native particle system 
 `set_super_sampling(_active, _samples)`
 
 This will update the system several times each step (as many times as you indicate in _samples), which you can later 
+  
