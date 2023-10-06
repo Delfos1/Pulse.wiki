@@ -1,9 +1,5 @@
 # Creating and Using Image Maps
 
-In Pulse you can use buffered sprites to affect Particles in different ways.
-
-## How to create Image Maps
-
 First you need to create the buffer. For that you have to use the provided `buffer_from_sprite(_sprite,_subimage)` or `buffer_from_surface(_surface)` functions in the Draw event of an instance (usually the same as the one emitting) in this way:
 
 `image_map = buffer_from_sprite(spr_name,0)`
