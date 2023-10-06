@@ -19,33 +19,84 @@ or
 
 Sets the size of the particle in relative terms ( 1 being the full size of the sprite. E.g. a 100px sprite will display at 100px when the size = 1)
 
+All of the arguments admit a size 2 array, which will then modify the x and y values of the size.
+
+Min and Max are launch, Increment and Wiggle are live.
+
 ### set_scale
 > (scalex,_scaley)
 
+Equivalent to its GM counterpart. It changes the scale of the particles independently of its size.
+
+Live type
 
 ### set_life
 > (_min,_max)
 
+Equivalent to its GM counterpart. It changes the duration of the particle.
+
+Launch type
+
 ### set_color
 > (color1,color2=-1,color3=-1,_mode)
+
+It compresses all of GM color functions into one.
+If you leave the default mode `__PULSE_COLOR_MODE.COLOR`, it will act as either part_type_color1, part_type_color2 or part_type_color3 depending on the amount of arguments provided.
+If the mode is `__PULSE_COLOR_MODE.RGB` or `__PULSE_COLOR_MODE.HSV` , you can provide a size 2 array comprised of the min and max values for each of the channels, like so:
+
+`particle.set_color([125,255],[125,255],[125,255],__PULSE_COLOR_MODE.RGB)` 
+
+or you can provide a single value, like so:
+
+`particle.set_color(125,200,255,__PULSE_COLOR_MODE.RGB)` 
+
+You can't mix the two types, and you can't provide colors.
+
+Live type
 
 ### set_alpha
 > (alpha1,alpha2=-1,alpha3=-1)
 
+It compresses all of GM alpha functions into one, choosing the right one depending on the arguments provided.
+
+From **0** to **1**
+
+Live type
+
 ### set_blend
 > (_blend)
+
+**True or False**
+
+Equivalent to its GM counterpart, it changes the particles blend mode to additive.
+
+Live type
 
 ### set_speed
 > (_min,_max,_incr=0,_wiggle=0)
 
+Equivalent to its GM counterpart
+
 ### set_shape
 > (_shape)
+
+Equivalent to its GM counterpart. It overwrites set_sprite.
+
+Live type.
 
 ### set_sprite
 > (_sprite,_animate=false,_stretch=false,_random=true,_subimage=0)
 
+Equivalent to its GM counterpart, but also merging in the new part_type_subimage() function . It overwrites set_shape.
+
+Live type.
+
 ### set_orient
 > (_min,_max,_incr=0,_wiggle=0,_relative=true)
+
+Equivalent to its GM counterpart.
+
+Min and Max are launch, Increment and Wiggle are live.
 
 ### set_gravity
 > (_amount,_direction)
@@ -56,11 +107,19 @@ This value is "live", it updates at any point for all live particles. Interestin
 ### set_direction
 > (_min,_max,_incr=0,_wiggle=0)
 
+Equivalent to its GM counterpart.
+
+Min and Max are launch, Increment and Wiggle are live.
+
 ### set_step_particle
 > (_number,_step)
 
+Equivalent to its GM counterpart.
+
 ### set_death_particle
 > (_number,_death)
+
+Equivalent to its GM counterpart.
 
 ***
 ## Transformation Helpers
