@@ -190,6 +190,47 @@ This can be set by:
 
 # 08_ Maps :  Using sprites or surfaces
 
+In Pulse you can use buffered sprites to affect Particles in different ways.
+
+## How to create Image Maps
+
+First you need to create the buffer. For that you have to use the provided `buffer_from_sprite(_sprite,_subimage)` or `buffer_from_surface(_surface)` functions in the Draw event of an instance (usually the same as the one emitting) in this way:
+
+`image_map = buffer_from_sprite(spr_name,0)`
+
+You can also use the results of Dragonite's _Macaw_ , which generates a random Fractal Noise texture, as Pulse's function was built around being compatible with it (which is why the buffer is internally called "noise").
+
+## How to use the maps with Pulse
+
+Once this is created, we need to add it to Pulse.
+An emitter has two slots for maps: a displacement map and a color map.
+
+Displacement Maps use the color information of the image to alter the following properties of a particles: position, size, speed, orientation, life and  color. While Color Maps only affect color.
+
+You set them by using:
+
+`set_displacement_map(image_map)`
+
+`set_color_map(image_map)`
+
+Maps have their own property setters that you can use like this:
+
+`emitter.displacement_map.set_size(1,[1,5],[0,0,0,1])`
+
+This would take the ALPHA channel of the image and use it to change the size of the particle from 1 to 5.
+There is a lot more to say about Maps, so refer to their own manual page for more.
 
 
 # 09_ Forces
+
+Forces are extra modifiers to your emitters direction. They can be radial, directional, infinite or exist within a limited range. They can also be local or global.
+They are created by doing:
+
+`my_force = new pulse_force(x,y,180,PULSE_FORCE.RADIAL)`
+
+`emitter.add_local_force(my_force)`
+
+You can use and modify the same force for different emitters, as its just referenced inside the emitter.
+Do consider that any additional force will affect performance.
+
+You can read more about forces in their own manual page.
