@@ -166,6 +166,17 @@ This function will make the particle last half the life time, and then overwrite
 
 Set the size in pixels instead of relative size like the native GM function. It only works with sprites.
 
+### set_final_speed
+> (_final_speed,_mode=0,_steps=undefined)
+
+Choose a particle's final speed by changing its acceleration
+
+_final_speed : Final speed desired
+
+_mode : 0 = apply in relation to slowest,shortest lived particle 1 = fastest, long-lived. 2 =  average of both
+
+_steps : achieve the speed in X amount of steps from birth instead.
+
 ### reset
 It resets ALL basic values to the stored values. You can change every particle's properties by using the built-in GM particle functions, but those values can't be read and won't be stored anywhere.
 
