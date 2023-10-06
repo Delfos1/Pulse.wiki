@@ -11,7 +11,7 @@ or
 or
 
 `emitter.part_system.set_update(false).set_draw(false)`
-
+ 
 ## Important Variables
 
 ### wake_on_emit
