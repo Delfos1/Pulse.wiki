@@ -31,3 +31,9 @@ If you want to use generated noise maps for your particles, I recommend Dragonit
 
 The scripts "buffer_from_sprite" and "anim_curves" are my own. They are necessary for Pulse, but I think they are very handy in general, which is why they are not named with pulse at the start.
 
+# Alternatives to Pulse
+
+There are plenty of people doing particle stuff in the GameMaker community. Worth checking them out and comparing with Pulse!
+
+* [GM Party - Particles in 3D space processed by the GPU](https://github.com/Fanatrick/GMParty)
+* [Burrn by Foxy - Particle system that uses IDE particles](https://github.com/FoxyOfJungle/Burrn)
