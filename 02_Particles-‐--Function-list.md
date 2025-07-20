@@ -12,33 +12,54 @@ or
 
 `emitter.part_type.set_size([.2,1],3).set_sprite(s_sprite)`
 
+# Function List
+
 ## Basic Properties
 
-### set_size
-> (_min,_max,_incr=0,_wiggle=0)
+### .set_size
+`.set_size()`
 
-Sets the size of the particle in relative terms ( 1 being the full size of the sprite. E.g. a 100px sprite will display at 100px when the size = 1)
+| Argument      | Datatype      | Purpose       | Type       |
+| ------------- | ------------- |---------------|:-------------:|
+| _min      | Real or Array | Size range minimum. Supply a size 2 array to divide the size into [x,y]                                  | Launch |
+| _max      | Real or Array |  Size range maximum. Supply a size 2 array to divide the size into [x,y]                                 | Launch |
+| [_incr]   | Real or Array | Size increment/decrease per step. Supply a size 2 array to divide the increment into [x,y] *DEFAULT = 0* | Live   |
+| [_wiggle] | Real or Array | Size wiggle per step. Supply a size 2 array to divide the wiggle into [x,y] *DEFAULT = 0*                | Live   |
 
-All of the arguments admit a size 2 array, which will then modify the x and y values of the size.
+Sets the size of the particle in relative terms ( `1` being the full size of the sprite. E.g. a 100px sprite will display at 100px when `size = 1`)
 
-Min and Max are launch, Increment and Wiggle are live.
+All of the arguments admit a size 2 array, which will then modify the x and y values of the size separately.
 
-### set_scale
-> (scalex,_scaley)
+### .set_scale
+`.set_scale([_scalex],[_scaley])`
 
-Equivalent to its GM counterpart. It changes the scale of the particles independently of its size.
+| Argument      | Datatype      | Purpose       | Type       |
+| ------------- | ------------- |---------------|:-------------:|
+| _scalex   | Real | Scale on the x axis                                 | Live |
+| _scaley   | Real | Scale on the y axis                                 | Live |
 
-Live type
+Equivalent to its GM counterpart. It changes the scale of the particles independently of their size.
+Leaving either of the arguments undefined will keep the property unchanged.
 
-### set_life
-> (_min,_max)
+### .set_life
+`.set_life(_min,_max)`
+
+| Argument      | Datatype      | Purpose       | Type       |
+| ------------- | ------------- |---------------|:-------------:|
+| _min   | Real | Life range minimum. In steps.        | Launch |
+| _max   | Real | Life range maximum. In steps.        | Launch |
 
 Equivalent to its GM counterpart. It changes the duration of the particle.
 
-Launch type
-
 ### set_color
-> (color1,color2=-1,color3=-1,_mode)
+`.set_color(_color1,[_color2],[_color3],[_mode])`
+
+| Argument      | Datatype      | Purpose       | Type       |
+| ------------- | ------------- |---------------|:-------------:|
+| _color1     | Real or Array | Size range minimum. Supply a size 2 array to divide the size into [x,y]                                  | Live |
+| [_color2]   | Real or Array |  Size range maximum. Supply a size 2 array to divide the size into [x,y]                                 | Live |
+| [_color3]   | Real or Array | Size increment/decrease per step. Supply a size 2 array to divide the increment into [x,y] *DEFAULT = 0* | Live |
+| [_mode]     | Enum | Color Mode to be used for the particles. Can be `__PULSE_COLOR_MODE.COLOR` , `__PULSE_COLOR_MODE.RGB` , `__PULSE_COLOR_MODE.HSV` , `__PULSE_COLOR_MODE.MIX`| Live   |
 
 It compresses all of GM color functions into one.
 If you leave the default mode `__PULSE_COLOR_MODE.COLOR`, it will act as either part_type_color1, part_type_color2 or part_type_color3 depending on the amount of arguments provided.
@@ -52,57 +73,77 @@ or you can provide a single value, like so:
 
 You can't mix the two types, and you can't provide colors.
 
-Live type
 
 ### set_alpha
-> (alpha1,alpha2=-1,alpha3=-1)
+`.set_life(alpha1,[allpha2],[alpha3])`
 
-It compresses all of GM alpha functions into one, choosing the right one depending on the arguments provided.
+| Argument      | Datatype      | Purpose       | Type       |
+| ------------- | ------------- |---------------|:-------------:|
+| alpha1   | Real | Alpha at birth. Must be a number from 0 to 1           | Live   |
+| alpha2   | Real |  Alpha at midpoint (or death). Must be a number from 0 to 1          | Live   |
+| alpha3   | Real |  Alpha at death. Must be a number from 0 to 1        | Live   |
 
-From **0** to **1**
+It compresses all of GM alpha functions into one.
+If provided a single argument, it will apply a single alpha for the particle ( part_type_alpha1() )
+If provided with two arguments, it will apply a starting alpha and an alpha for the death of the particle ( part_type_alpha2() )
+If provided with three arguments, it will apply a starting alpha , a mid point alpha and an alpha for the death of the particle ( part_type_alpha3() )
 
-Live type
+### .set_blend
+`.set_blend(_blend)`
 
-### set_blend
-> (_blend)
-
-**True or False**
+| Argument      | Datatype      | Purpose       | Type       |
+| ------------- | ------------- |---------------|:-------------:|
+| _blend | Bool | Whether to set the blendmode of the particle to additive (true) or not (false)         | Live   |
 
 Equivalent to its GM counterpart, it changes the particles blend mode to additive.
 
-Live type
-
 ### set_speed
-> (_min,_max,_incr=0,_wiggle=0)
+`.set_speed(_min,_max,[_incr],[_wiggle])`
+| Argument      | Datatype      | Purpose       | Type       |
+| ------------- | ------------- |---------------|:-------------:|
+| _min      | Real | The minimum starting speed of a particle, in pixels per game frame.                               | Launch |
+| _max      | Real | The maximum starting speed of a particle, in pixels per game frame.                                 | Launch |
+| [_incr]   | Real | The acceleration of a particle. It can be a negative number, in pixels per game frame. *DEFAULT = 0*     | Live   |
+| [_wiggle] | Real | Speed wiggle per step *DEFAULT = 0*                  | Live   |
 
-Equivalent to its GM counterpart
+Equivalent to its GM counterpart, sets the range of possible starting speed for a particle.
 
 ### set_shape
-> (_shape)
+`.set_shape(_shape)`
+| Argument      | Datatype      | Purpose       | Type       |
+| ------------- | ------------- |---------------|:-------------:|
+| set_shape | Constant.ParticleShape | The shape for the particle. Must be a constant of the kind `pt_shape_(...)`                            | Live |
 
-Equivalent to its GM counterpart. It overwrites set_sprite.
-
-Live type.
+Equivalent to its GM counterpart, it changes the appearance of the particle to one of the constants provided in GameMaker. It overwrites `set_sprite`.
 
 ### set_sprite
 > (_sprite,_animate=false,_stretch=false,_random=true,_subimage=0)
 
-Equivalent to its GM counterpart, but also merging in the new part_type_subimage() function . It overwrites set_shape.
+Equivalent to its GM counterpart, but also merging in `part_type_subimage()` . It overwrites `set_shape`.
 
 Live type.
 
 ### set_orient
-> (_min,_max,_incr=0,_wiggle=0,_relative=true)
+`.set_orient(_min,_max,[_incr],[_wiggle])`
+| Argument      | Datatype      | Purpose       | Type       |
+| ------------- | ------------- |---------------|:-------------:|
+| _min      | Real | Orientation range minimum. Expressed in degrees.                                 | Launch |
+| _max      | Real | Orientation range maximum. Expressed in degrees.                                 | Launch |
+| [_incr]   | Real | Orientation increment/decrease per step. Expressed in degrees.  *DEFAULT = 0*     | Live   |
+| [_wiggle] | Real | Orientation wiggle per step. Expressed in degrees.  *DEFAULT = 0*                  | Live   |
+| [_relative] | Bool | Whether the orientation changes with the trajectory of the particle or not.     *DEFAULT = TRUE*             | Live   |
 
-Equivalent to its GM counterpart.
-
-Min and Max are launch, Increment and Wiggle are live.
+Equivalent to its GM counterpart `part_type_orientation`.
 
 ### set_gravity
-> (_amount,_direction)
+`.set_gravity(_amount,_direction)`
+| Argument      | Datatype      | Purpose       | Type       |
+| ------------- | ------------- |---------------|:-------------:|
+| _amount       | Real | Amount of force applied to the particle every step, in pixels.      | Live |
+| _direction    | Real | Direction of the force. Expressed in degrees.                       | Live |
 
-It adds a constantly accelerating force in the direction given (for every step, the _amount value is added to the particle's speed).
-This value is "live", it updates at any point for all live particles. Interestingly, it can push a particle into negative speed (flipping its direction)
+It adds a constantly accelerating force in the direction given (for every step, the `_amount` value is added to the particle's speed).
+Interestingly, it can push a particle into negative speed , flipping its direction, something that can't be done with the speed from the particle.
 
 ### set_direction
 > (_min,_max,_incr=0,_wiggle=0)
