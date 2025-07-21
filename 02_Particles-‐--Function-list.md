@@ -146,16 +146,25 @@ It adds a constantly accelerating force in the direction given (for every step, 
 Interestingly, it can push a particle into negative speed , flipping its direction, something that can't be done with the speed from the particle.
 
 ### set_direction
-> (_min,_max,_incr=0,_wiggle=0)
+`.set_direction(_min,_max,[_incr],[_wiggle])`
+| Argument      | Datatype      | Purpose       | Type       |
+| ------------- | ------------- |---------------|:-------------:|
+| _min      | Real | The minimum direction angle of a particle, in degrees.               | Launch |
+| _max      | Real | The maximum starting direction angle of a particle, in degrees.      | Launch |
+| [_incr]   | Real | Direction increment/decrease per step, in degrees. *DEFAULT = 0*     | Live   |
+| [_wiggle] | Real | Direction wiggle per step, in degrees.  *DEFAULT = 0*                | Live   |
 
-Equivalent to its GM counterpart.
+Equivalent to its GM counterpart, it sets a range of directions for a particle. In Pulse, this will often be handled by the emitter so this is not necessary.
 
-Min and Max are launch, Increment and Wiggle are live.
 
 ### set_step_particle
 > (_number,_step)
+| Argument      | Datatype      | Purpose       | Type       |
+| ------------- | ------------- |---------------|:-------------:|
+| _number      | Real | The amount of particles to be emitted.             | Live |
+| _step      | Particle index or Pulse Particle | The particle to be emitted.      | Live |
 
-Equivalent to its GM counterpart.
+Equivalent to its GM counterpart, the particle will emit a set amount of particles every step. The particle provided can be an index of a GameMaker Particle Type or a Pulse Particle. It can't be an instance particle or a particle of a different kind.
 
 ### set_death_particle
 > (_number,_death)
