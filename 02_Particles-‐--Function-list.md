@@ -1,5 +1,3 @@
-# Function list
-
 These are the functions contained within any singular Particle struct. They are used to set different kind of properties. You use them like this:
 
 `particle_local_var.set_size([.2,1],3).set_sprite(s_sprite)`
@@ -11,8 +9,6 @@ or
 or
 
 `emitter.part_type.set_size([.2,1],3).set_sprite(s_sprite)`
-
-# Function List
 
 ## Basic Properties
 
@@ -168,8 +164,21 @@ Equivalent to its GM counterpart, the particle will emit a set amount of particl
 
 ### set_death_particle
 > (_number,_death)
+| Argument      | Datatype      | Purpose       | Type       |
+| ------------- | ------------- |---------------|:-------------:|
+| _number      | Real | The amount of particles to be emitted.             | Live |
+| _death   | Particle index or Pulse Particle | The particle to be emitted.      | Live |
 
-Equivalent to its GM counterpart.
+Equivalent to its GM counterpart. It emits the selected particles at the end of the particle's life. The particle provided can be an index of a GameMaker Particle Type or a Pulse Particle. It can't be an instance particle or a particle of a different kind.
+
+### set_death_on_collision
+> (_number,_death)
+| Argument      | Datatype      | Purpose       | Type       |
+| ------------- | ------------- |---------------|:-------------:|
+| _number      | Real | The amount of particles to be emitted.             | Live |
+| _death   | Particle index or Pulse Particle | The particle to be emitted.      | Live |
+
+Sets a particle to be emitted at death when Pulse detects a collision with the emitter. The precision and location of the emitted particle might not be where you expect it to, so experimentation is advised. This creates a subparticle that mirrors the parent particle, but with the specified death particle. The particle provided can be an index of a GameMaker Particle Type or a Pulse Particle. It can't be an instance particle or a particle of a different kind.
 
 ***
 ## Transformation Helpers
@@ -178,59 +187,96 @@ Transformation helpers are functions that change the basic properties in differe
 
 ### scale_time
 > (_factor)
-> _factor : factor to which to change the time scale of the particle, relative to the current factor
+| Argument      | Datatype      | Purpose       | Type       |
+| ------------- | ------------- |---------------|:-------------:|
+| _factor| Real | Factor to which to change the time scale of the particle, relative to the current factor.         | Launch & Live |
 
-It changes _Life_, _Speed_ and _Gravity_ so the particle does the same trajectory but at a different time factor (faster or slower), relative to the current time_factor.
-Pulse saves an internal variable time_factor that allows the user to restore the particle to its original value. This also mean that if you half the speed and then half it again, the time_factor will be 0.25.
-If you wish to make the current values the new "normal" values, just set time_factor=1
-If you wish to deal with absolute instead of relative terms, refer to scale_time_abs.
-
-
-`scale_time(.5)`
-[Maybe insert animated example here]
-This function will make the particle last half the life time but move twice as fast, effectively performing the same motion in half the time.
+It changes _Life_, _Speed_, _Orientation_ and _Gravity_ in such way that the particle makes the same trajectory but at a different time factor (faster or slower), relative to the current time_factor.
+Pulse saves an internal variable `time_factor` that allows the user to restore the particle to its original value. This also mean that if you half the speed and then half it again, the time_factor will be 0.25.
+If you wish to make the current values the new "normal" values, just set `time_factor=1`
+If you wish to deal with absolute instead of relative terms, refer to `scale_time_abs`.
 
 ### scale_time_abs
 > (_factor)
-> _factor : factor to which to change the time scale of the particle in absolute terms
+| Argument      | Datatype      | Purpose       | Type       |
+| ------------- | ------------- |---------------|:-------------:|
+| _factor| Real | Factor to which to change the time scale of the particle, in absolute terms.         | Launch & Live |
 
-It changes _Life_, _Speed_ and _Gravity_ so the particle does the same trajectory but at a different time factor (faster or slower), in absolute terms.
-Pulse saves an internal variable time_factor that allows the user to restore the particle to its original value.
-If you wish to make the current values the new "normal" values, just set time_factor=1
-If you wish to deal with relative instead of absolute terms, refer to scale_time.
-
-`scale_time(.5)
-scale_time_abs(1.25)
-`
-[Maybe insert animated example here]
-This function will make the particle last half the life time, and then overwrites that change and makes it last a quarter **more **of the **original **duration.
+It changes _Life_, _Speed_, _Orientation_ and _Gravity_ in such way that the particle makes the same trajectory but at a different time factor (faster or slower),  in absolute terms.
+If you wish to make the current values the new "normal" values, just set `time_factor=1`
+If you wish to deal with relative instead of absolute terms, refer to `scale_time`.
 
 ### scale_space
 > (_factor,_shrink_particle)
+| Argument      | Datatype      | Purpose       | Type       |
+| ------------- | ------------- |---------------|:-------------:|
+| _factor| Real | Factor to which to change the space scale of the particle, in relative terms.         | Launch & Live |
+
+It changes _Life_, _Speed_ and _Gravity_ in such way that the particle makes the same trajectory but at a different time factor (faster or slower),  in absolute terms.
+If you wish to make the current values the new "normal" values, just set `space_factor=1`
+If you wish to deal with absolute instead of relative terms, refer to `scale_space_abs`.
+
 
 ### scale_space_abs
 > (_factor,_shrink_particle)
 
 ### set_size_abs
 > (_min,_max,_incr=0,_wiggle=0,_mode=0)
+| Argument      | Datatype      | Purpose       | Type       |
+| ------------- | ------------- |---------------|:-------------:|
+| _min      | Real or Array | Size range minimum, in pixels. Supply a size 2 array to divide the size into [x,y]                                  | Launch |
+| _max      | Real or Array |  Size range maximum, in pixels. Supply a size 2 array to divide the size into [x,y]                                 | Launch |
+| [_incr]   | Real or Array | Size increment/decrease per step, in pixels. Supply a size 2 array to divide the increment into [x,y] *DEFAULT = 0* | Live   |
+| [_wiggle] | Real or Array | Size wiggle per step, in pixels. Supply a size 2 array to divide the wiggle into [x,y] *DEFAULT = 0*                | Live   |
+| _mode| Real | Defines which side to take as reference. 0 = average of width and height of sprite, 1 = use as reference the largest side, 2 = use the smallest side         | N/A |
 
-Set the size in pixels instead of relative size like the native GM function. It only works with sprites.
+Set the size in pixels instead of relative size like the native GM function. It takes as a reference a side of the sprite assigned or a fixed size of 64px for GM's shapes. It can use either the shortest side, the longest side, or an average of both.
 
 ### set_final_speed
 > (_final_speed,_mode=0,_steps=undefined)
+| Argument      | Datatype      | Purpose       | Type       |
+| ------------- | ------------- |---------------|:-------------:|
+| _final_speed | Real | Final speed desired, in pixels per step.         | Live |
+| _mode | Real | 0 = apply in relation to slowest,shortest lived particle 1 = fastest, long-lived. 2 =  average of both . **DEFAULT: 0**        | N/A |
+| _steps | Real | Achieve the desired speed in X amount of steps from birth, instead of considering total life.   . **DEFAULT: undefined (_mode applies)**       | N/A |
 
-Choose a particle's final speed by changing its acceleration
+Change a particle's acceleration by choosing the speed of the particle at the end of its life. This can be applied to either the slowest, shortest lived particles, to the fastest and longest lived or to an average of both. If the particle doesn't have a range of life or speed (the minimum and the maximum for both properties are the same) this is irrelevant.
+If a fixed amount of steps is defined this also overrides the life range.
 
-_final_speed : Final speed desired
+### set_final_size
+> (_final_size,_mode=0,_steps=undefined)
+| Argument      | Datatype      | Purpose       | Type       |
+| ------------- | ------------- |---------------|:-------------:|
+| _final_size | Array or Real | Final size desired, in percentage. can be an array [width,height] or a Real         | Live |
+| _mode | Real | 0 = apply in relation to smallest,shortest lived particle 1 = biggest, long-lived. 2 =  average of both. **DEFAULT: 0**        | N/A |
+| _steps | Real | Achieve the desired size in X amount of steps from birth, instead of considering total life.   . **DEFAULT: undefined (_mode applies)**       | N/A |
 
-_mode : 0 = apply in relation to slowest,shortest lived particle 1 = fastest, long-lived. 2 =  average of both
+Change a particle's size change per step by choosing the relative size of the particle at the end of its life. This can be applied to either the smallest, shortest lived particles, to the biggest and longest lived or to an average of both. If the particle doesn't have a range of life or size(the minimum and the maximum for both properties are the same) this is irrelevant.
+If a fixed amount of steps is defined this also overrides the life range.
+An array can be supplied to have different final sizes in width and height.
 
-_steps : achieve the speed in X amount of steps from birth instead.
+### set_revolutions_over_life
+> (_revolutions,_cw,_mode=0,_steps=undefined)
+| Argument      | Datatype      | Purpose       | Type       |
+| ------------- | ------------- |---------------|:-------------:|
+| _revolutions | Real | Total amount of revolutions (spins on its own axis)         | Live |
+| _cw|  Real | Clockwise movement (true) or Counter-clockwise (false)        | Live |
+| _mode | Real | 0 = apply in relation to shortest lived particle 1 = longest-lived. 2 =  average of both. **DEFAULT: 0**        | N/A |
+| _steps | Real | Revolutions over X amount of steps from birth instead of taking the whole life of the particle into account.   . **DEFAULT: undefined (_mode applies)**       | N/A |
+
+Choose a particle's total amount of spins by changing its rate of change, measured in degrees. This changes the orientation of the particle.
+
+### set_arc_trajectory
+> (_final_size,_mode=0,_steps=undefined)
+| Argument      | Datatype      | Purpose       | Type       |
+| ------------- | ------------- |---------------|:-------------:|
+| _arc | Real | The arc described by the particle's trajectory before accounting for acceleration or gravity. 0 =  linear, 1 = full circle         | Live |
+| _mode | Real | 0 = apply in relation to slowest,shortest lived particle 1 = fastest, long-lived. 2 =  average of both. **DEFAULT: 0**        | N/A |
+| _steps | Real | Achieve the desired arc in X amount of steps from birth, instead of considering total life.   . **DEFAULT: undefined (_mode applies)**       | N/A |
+
+Changes a particle's trajectory (direction) by changing its rate of change in degrees per step. An arc of 0 means no change, an arc of 1 means a complete circle. The arc can be negative to turn to the other side, or be more than 1 to make the particle perform smaller "orbits". This can be applied to either the smallest, shortest lived particles, to the biggest and longest lived or to an average of both. If the particle doesn't have a range of life or size(the minimum and the maximum for both properties are the same) this is irrelevant.
+If a fixed amount of steps is defined this also overrides the life range.
 
 ### reset
 It resets ALL basic values to the stored values. You can change every particle's properties by using the built-in GM particle functions, but those values can't be read and won't be stored anywhere.
 
-### prelaunch
-> (_struct)
-**This is a new functionality under test**
-This function is executed for every particle before being created, therefore, you can create any code that transforms the particles in ways that are not contemplated in the basic functions. This is part of a greater plan to have "Dynamic particles".
