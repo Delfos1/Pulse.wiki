@@ -154,7 +154,7 @@ Equivalent to its GM counterpart, it sets a range of directions for a particle. 
 
 
 ### set_step_particle
-> (_number,_step)
+`.set_step_particle(_number,_step)`
 | Argument      | Datatype      | Purpose       | Type       |
 | ------------- | ------------- |---------------|:-------------:|
 | _number      | Real | The amount of particles to be emitted.             | Live |
@@ -163,7 +163,7 @@ Equivalent to its GM counterpart, it sets a range of directions for a particle. 
 Equivalent to its GM counterpart, the particle will emit a set amount of particles every step. The particle provided can be an index of a GameMaker Particle Type or a Pulse Particle. It can't be an instance particle or a particle of a different kind.
 
 ### set_death_particle
-> (_number,_death)
+`.set_death_particle(_number,_death)`
 | Argument      | Datatype      | Purpose       | Type       |
 | ------------- | ------------- |---------------|:-------------:|
 | _number      | Real | The amount of particles to be emitted.             | Live |
@@ -172,7 +172,7 @@ Equivalent to its GM counterpart, the particle will emit a set amount of particl
 Equivalent to its GM counterpart. It emits the selected particles at the end of the particle's life. The particle provided can be an index of a GameMaker Particle Type or a Pulse Particle. It can't be an instance particle or a particle of a different kind.
 
 ### set_death_on_collision
-> (_number,_death)
+`.set_death_on_collision(_number,_death)`
 | Argument      | Datatype      | Purpose       | Type       |
 | ------------- | ------------- |---------------|:-------------:|
 | _number      | Real | The amount of particles to be emitted.             | Live |
@@ -186,7 +186,7 @@ Sets a particle to be emitted at death when Pulse detects a collision with the e
 Transformation helpers are functions that change the basic properties in different ways, and they are intended to help the design of particles or also to create highly dynamic ranges of particles.
 
 ### scale_time
-> (_factor)
+`.scale_time(_factor)`
 | Argument      | Datatype      | Purpose       | Type       |
 | ------------- | ------------- |---------------|:-------------:|
 | _factor| Real | Factor to which to change the time scale of the particle, relative to the current factor.         | Launch & Live |
@@ -197,7 +197,7 @@ If you wish to make the current values the new "normal" values, just set `time_f
 If you wish to deal with absolute instead of relative terms, refer to `scale_time_abs`.
 
 ### scale_time_abs
-> (_factor)
+`.scale_time_abs(_factor)`
 | Argument      | Datatype      | Purpose       | Type       |
 | ------------- | ------------- |---------------|:-------------:|
 | _factor| Real | Factor to which to change the time scale of the particle, in absolute terms.         | Launch & Live |
@@ -207,7 +207,7 @@ If you wish to make the current values the new "normal" values, just set `time_f
 If you wish to deal with relative instead of absolute terms, refer to `scale_time`.
 
 ### scale_space
-> (_factor,_shrink_particle)
+`.scale_space(_factor,_shrink_particle)`
 | Argument      | Datatype      | Purpose       | Type       |
 | ------------- | ------------- |---------------|:-------------:|
 | _factor| Real | Factor to which to change the space scale of the particle, in relative terms.         | Launch & Live |
@@ -218,10 +218,10 @@ If you wish to deal with absolute instead of relative terms, refer to `scale_spa
 
 
 ### scale_space_abs
-> (_factor,_shrink_particle)
+`.scale_space_abs(_factor,_shrink_particle)`
 
 ### set_size_abs
-> (_min,_max,_incr=0,_wiggle=0,_mode=0)
+`.set_size_abs(_min,_max,_incr=0,_wiggle=0,_mode=0)`
 | Argument      | Datatype      | Purpose       | Type       |
 | ------------- | ------------- |---------------|:-------------:|
 | _min      | Real or Array | Size range minimum, in pixels. Supply a size 2 array to divide the size into [x,y]                                  | Launch |
@@ -233,7 +233,7 @@ If you wish to deal with absolute instead of relative terms, refer to `scale_spa
 Set the size in pixels instead of relative size like the native GM function. It takes as a reference a side of the sprite assigned or a fixed size of 64px for GM's shapes. It can use either the shortest side, the longest side, or an average of both.
 
 ### set_final_speed
-> (_final_speed,_mode=0,_steps=undefined)
+`.set_final_speed(_final_speed,_mode=0,_steps=undefined)`
 | Argument      | Datatype      | Purpose       | Type       |
 | ------------- | ------------- |---------------|:-------------:|
 | _final_speed | Real | Final speed desired, in pixels per step.         | Live |
@@ -244,7 +244,7 @@ Change a particle's acceleration by choosing the speed of the particle at the en
 If a fixed amount of steps is defined this also overrides the life range.
 
 ### set_final_size
-> (_final_size,_mode=0,_steps=undefined)
+`.set_final_size(_final_size,_mode=0,_steps=undefined)`
 | Argument      | Datatype      | Purpose       | Type       |
 | ------------- | ------------- |---------------|:-------------:|
 | _final_size | Array or Real | Final size desired, in percentage. can be an array [width,height] or a Real         | Live |
@@ -256,7 +256,7 @@ If a fixed amount of steps is defined this also overrides the life range.
 An array can be supplied to have different final sizes in width and height.
 
 ### set_revolutions_over_life
-> (_revolutions,_cw,_mode=0,_steps=undefined)
+`.set_revolutions_over_life(_revolutions,_cw,_mode=0,_steps=undefined)`
 | Argument      | Datatype      | Purpose       | Type       |
 | ------------- | ------------- |---------------|:-------------:|
 | _revolutions | Real | Total amount of revolutions (spins on its own axis)         | Live |
@@ -267,7 +267,7 @@ An array can be supplied to have different final sizes in width and height.
 Choose a particle's total amount of spins by changing its rate of change, measured in degrees. This changes the orientation of the particle.
 
 ### set_arc_trajectory
-> (_final_size,_mode=0,_steps=undefined)
+`.set_arc_trajectory(_final_size,_mode=0,_steps=undefined)`
 | Argument      | Datatype      | Purpose       | Type       |
 | ------------- | ------------- |---------------|:-------------:|
 | _arc | Real | The arc described by the particle's trajectory before accounting for acceleration or gravity. 0 =  linear, 1 = full circle         | Live |
