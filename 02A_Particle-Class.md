@@ -1,14 +1,4 @@
-These are the functions contained within any singular Particle struct. They are used to set different kind of properties. You use them like this:
-
-`particle_local_var.set_size([.2,1],3).set_sprite(s_sprite)`
-
-or
-
-`global.pulse.part_type.particle_name.set_size([.2,1],3).set_sprite(s_sprite)`
-
-or
-
-`emitter.part_type.set_size([.2,1],3).set_sprite(s_sprite)`
+The particle class is the parent constructor of all particles in Pulse. Currently the particles that can be done in pulse are GameMaker particles and Instance Particles.
 
 # Member Variables
 
@@ -32,14 +22,14 @@ A `particle` will contain the following variables:
 |     orient     |   Array     | An array containing the orientation range of the particle. Structured as `[min,max,acc,wiggle,orient to path]` |
 |     gravity     |   Array     | An array containing the gravity affecting the particle. Structured as `[force,angle]` |
 |     direction     |   Array     | An array containing the direction range of the particle. Structured as `[min,max,acc,wiggle]` |
-|     death_type     |  Pulse Particle  | The particle to be emitted at the current particle's death |
-|     death_number     |  Real  | Amount of particles to be emitted at death |
-|     step_type     |  Pulse Particle  | The particle to be emitted at each step of the current particle |
-|     step_number     |  Real  | Amount of particles to be emitted per step |
-|     subparticle    | Pulse Sub Particle   |  |
-|     on_collision     |  Bool  |  |
-|     time_factor     |  Real  |  |
-|     space_factor     |  Real  |  |
+|     death_type     |  Pulse Particle  | The particle to be emitted at the current particle's death. |
+|     death_number     |  Real  | Amount of particles to be emitted at death. |
+|     step_type     |  Pulse Particle  | The particle to be emitted at each step of the current particle. |
+|     step_number     |  Real  | Amount of particles to be emitted per step. |
+|     subparticle    | Pulse Sub Particle   | A particle that mirrors the parent particle in every way except in its Death Particle. |
+|     on_collision     |  Bool  | Whether the particle changes to the subparticle when a collision is detected. |
+|     time_factor     |  Real  | The current time factor of the particle, useful for making slow-motion particles. |
+|     space_factor     |  Real  | The current space factor of the particle, useful for changing the size of an effect overall. |
 
 
 # Function List
