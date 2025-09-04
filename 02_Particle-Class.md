@@ -20,13 +20,27 @@ A `particle` will contain the following variables:
 |    index     |  GM Particle or Object ID  | Stores the index of the GM Particle or Object ID |
 |    size      |  Array  | An array containing the size of the particle for both axis. Structured as `[min x, min y, max x, max y, acc x, acc y, wiggle x wiggle y]` |
 |      scale    |  Array  | An array containing the scale of the particle for both axis. Structured as `[x,y]` |
-|      life    |  Array  |  |
-|       color   |  Array  |  |
-|          |    |  |
-|          |    |  |
-|          |    |  |
-|          |    |  |
-|          |    |  |
+|      life     |  Array  | An array containing the life range of the particle. Structured as `[min,max]` |
+|       color   |  Array  | An array containing the colors of the particle. Structured as `[colorA,colorB,colorC]`. If in RGB or HSV mode, it will be structured as `[[Red/Hue min,max],[Green/Sat min,max],[Blue/Value min,max]]` |
+|     color_mode     |  Real (enum)  | It indicates the color mode the particles is currently using. Can be `COLOR = 1,	RGB	= 2,	MIX = 3, HSV = 4 ` |
+|     alpha     |   Array   | An array containing the alpha range of the particle. Structured as `[Start,MidPoint,End]`. Array can be smaller depending on the particle |
+|     blend     |  Bool  | Whether the particle will blend additively or not. |
+|     speed     |   Array     | An array containing the speed range of the particle. Structured as `[min,max,acc,wiggle]` |
+|     shape     |  Constant  | A constant member of `pt_shape` |
+|     sprite     |   Array     | An array containing the sprite properties of the particle. Structured as `[sprite Asset, Animate , Stretch , Random , SubImage]` |
+|     set_to_sprite     | Bool   | Whether the particle has a sprite or has a shape |
+|     orient     |   Array     | An array containing the orientation range of the particle. Structured as `[min,max,acc,wiggle,orient to path]` |
+|     gravity     |   Array     | An array containing the gravity affecting the particle. Structured as `[force,angle]` |
+|     direction     |   Array     | An array containing the direction range of the particle. Structured as `[min,max,acc,wiggle]` |
+|     death_type     |  Pulse Particle  | The particle to be emitted at the current particle's death |
+|     death_number     |  Real  | Amount of particles to be emitted at death |
+|     step_type     |  Pulse Particle  | The particle to be emitted at each step of the current particle |
+|     step_number     |  Real  | Amount of particles to be emitted per step |
+|     subparticle    | Pulse Sub Particle   |  |
+|     on_collision     |  Bool  |  |
+|     time_factor     |  Real  |  |
+|     space_factor     |  Real  |  |
+
 
 # Function List
 
