@@ -14,14 +14,21 @@ or
 
 A `particle` will contain the following variables:
 
-
-# Function List
-
 | Variable      | Datatype      | Purpose       |
 | ------------- | ------------- |:-------------:|
+|    name      | String   | Name of the particle used by Pulse to identify, fetch, clone, delete, etc. |
+|    index     |  GM Particle or Object ID  | Stores the index of the GM Particle or Object ID |
+|    size      |  Array  | An array containing the size of the particle for both axis. Structured as `[min x, min y, max x, max y, acc x, acc y, wiggle x wiggle y]` |
+|      scale    |  Array  | An array containing the scale of the particle for both axis. Structured as `[x,y]` |
+|      life    |  Array  |  |
+|       color   |  Array  |  |
+|          |    |  |
+|          |    |  |
+|          |    |  |
 |          |    |  |
 |          |    |  |
 
+# Function List
 
 ## Basic Properties
 
