@@ -37,7 +37,7 @@ A `particle` will contain the following variables:
 ## Basic Properties
 
 ### .set_size
-`.set_size()`
+`.set_size(_min,_max,[_incr],[_wiggle])`
 
 | Argument      | Datatype      | Purpose       | Type       |
 | ------------- | ------------- |---------------|:-------------:|
@@ -76,9 +76,9 @@ Equivalent to its GM counterpart. It changes the duration of the particle.
 
 | Argument      | Datatype      | Purpose       | Type       |
 | ------------- | ------------- |---------------|:-------------:|
-| _color1     | Real or Array | Size range minimum. Supply a size 2 array to divide the size into [x,y]                                  | Live |
-| [_color2]   | Real or Array |  Size range maximum. Supply a size 2 array to divide the size into [x,y]                                 | Live |
-| [_color3]   | Real or Array | Size increment/decrease per step. Supply a size 2 array to divide the increment into [x,y] *DEFAULT = 0* | Live |
+| _color1     | Constant.Color, Real or Array | Color at birth.   Can be a color, a Red value, a Hue value, or an array [minimum,maximum] of Red/Hue                                | Live |
+| [_color2]   | Real or Array |  Color at midpoint or death.  Can be a color, a Green value, a Saturation value, or an array [minimum,maximum] of Green/Saturation                                 | Live |
+| [_color3]   | Real or Array |  Color at death. Can be a color, a Blue value, a Value value, or an array [minimum,maximum] of Blue/Value | Live |
 | [_mode]     | Enum | Color Mode to be used for the particles. Can be `__PULSE_COLOR_MODE.COLOR` , `__PULSE_COLOR_MODE.RGB` , `__PULSE_COLOR_MODE.HSV` , `__PULSE_COLOR_MODE.MIX`| Live   |
 
 It compresses all of GM color functions into one.
@@ -93,6 +93,10 @@ or you can provide a single value, like so:
 
 You can't mix the two types, and you can't provide colors.
 
+__PULSE_COLOR_MODE.COLOR will use **one to three colors**, and interpolate them throughout the particles life.
+__PULSE_COLOR_MODE.RGB will use either **three values or three arrays**, corresponding to the minimum and maximum values of the Red,Green and Blue components
+__PULSE_COLOR_MODE.HSV will use either **three values or three arrays**, corresponding to the minimum and maximum values of the Hue,Saturation and Value components
+__PULSE_COLOR_MODE.MIX will use two **colors**, which will be mixed at random for each particle.
 
 ### set_alpha
 `.set_life(alpha1,[allpha2],[alpha3])`
@@ -100,8 +104,8 @@ You can't mix the two types, and you can't provide colors.
 | Argument      | Datatype      | Purpose       | Type       |
 | ------------- | ------------- |---------------|:-------------:|
 | alpha1   | Real | Alpha at birth. Must be a number from 0 to 1           | Live   |
-| alpha2   | Real |  Alpha at midpoint (or death). Must be a number from 0 to 1          | Live   |
-| alpha3   | Real |  Alpha at death. Must be a number from 0 to 1        | Live   |
+| [alpha2 ]  | Real |  Alpha at midpoint (or death). Must be a number from 0 to 1          | Live   |
+| [alpha3 ]  | Real |  Alpha at death. Must be a number from 0 to 1        | Live   |
 
 It compresses all of GM alpha functions into one.
 If provided a single argument, it will apply a single alpha for the particle ( part_type_alpha1() )
@@ -132,16 +136,21 @@ Equivalent to its GM counterpart, sets the range of possible starting speed for 
 `.set_shape(_shape)`
 | Argument      | Datatype      | Purpose       | Type       |
 | ------------- | ------------- |---------------|:-------------:|
-| set_shape | Constant.ParticleShape | The shape for the particle. Must be a constant of the kind `pt_shape_(...)`                            | Live |
+| _shape | Constant.ParticleShape | The shape for the particle. Must be a constant of the kind `pt_shape_(...)`                            | Live |
 
 Equivalent to its GM counterpart, it changes the appearance of the particle to one of the constants provided in GameMaker. It overwrites `set_sprite`.
 
 ### set_sprite
-> (_sprite,_animate=false,_stretch=false,_random=true,_subimage=0)
+`.set_sprite(_sprite,[_animate]=false,[_stretch]=false,[_random]=true,[_subimage]=0)`
+| Argument      | Datatype      | Purpose       | Type       |
+| ------------- | ------------- |---------------|:-------------:|
+| _sprite| Asset.Sprite | The sprite assigned to the particle                   | Live |
+| [_animate]| Bool | Whether the sprite animates or not                   | Live |
+| [_stretch]| Bool | Whether the animation stretches to the duration of the particle or loops back when it finishes          | Live |
+| [_random]| Bool | Whether the starting frame is random or not          | Launch |
+| [_subimage]| Real | Picks the starting frame for the particle.          | Launch  |
 
 Equivalent to its GM counterpart, but also merging in `part_type_subimage()` . It overwrites `set_shape`.
-
-Live type.
 
 ### set_orient
 `.set_orient(_min,_max,[_incr],[_wiggle])`
@@ -235,17 +244,26 @@ If you wish to deal with relative instead of absolute terms, refer to `scale_tim
 | Argument      | Datatype      | Purpose       | Type       |
 | ------------- | ------------- |---------------|:-------------:|
 | _factor| Real | Factor to which to change the space scale of the particle, in relative terms.         | Launch & Live |
+| _shrink_particle| Bool | Whether to shrink the scale of the particle proportionally or not         | Launch |
 
-It changes _Life_, _Speed_ and _Gravity_ in such way that the particle makes the same trajectory but at a different time factor (faster or slower),  in absolute terms.
+It changes _Speed_ and _Gravity_ in such way that the particle makes the same trajectory but at a different scale (smaller or bigger), in relative terms.
 If you wish to make the current values the new "normal" values, just set `space_factor=1`
 If you wish to deal with absolute instead of relative terms, refer to `scale_space_abs`.
 
 
 ### scale_space_abs
 `.scale_space_abs(_factor,_shrink_particle)`
+| Argument      | Datatype      | Purpose       | Type       |
+| ------------- | ------------- |---------------|:-------------:|
+| _factor| Real | Factor to which to change the space scale of the particle, in absolute terms.         | Launch & Live |
+| _shrink_particle| Bool | Whether to shrink the scale of the particle proportionally or not         | Launch |
+
+It changes _Speed_ and _Gravity_ in such way that the particle makes the same trajectory but at a different scale (smaller or bigger),  in absolute terms.
+If you wish to make the current values the new "normal" values, just set `space_factor=1`
+If you wish to deal with absolute instead of relative terms, refer to `scale_space_abs`.
 
 ### set_size_abs
-`.set_size_abs(_min,_max,_incr=0,_wiggle=0,_mode=0)`
+`.set_size_abs(_min,_max,[_incr]=0,[_wiggle]=0,[_mode]=0)`
 | Argument      | Datatype      | Purpose       | Type       |
 | ------------- | ------------- |---------------|:-------------:|
 | _min      | Real or Array | Size range minimum, in pixels. Supply a size 2 array to divide the size into [x,y]                                  | Launch |
@@ -261,8 +279,8 @@ Set the size in pixels instead of relative size like the native GM function. It 
 | Argument      | Datatype      | Purpose       | Type       |
 | ------------- | ------------- |---------------|:-------------:|
 | _final_speed | Real | Final speed desired, in pixels per step.         | Live |
-| _mode | Real | 0 = apply in relation to slowest,shortest lived particle 1 = fastest, long-lived. 2 =  average of both . **DEFAULT: 0**        | N/A |
-| _steps | Real | Achieve the desired speed in X amount of steps from birth, instead of considering total life.   . **DEFAULT: undefined (_mode applies)**       | N/A |
+| [_mode] | Real | 0 = apply in relation to slowest,shortest lived particle 1 = fastest, long-lived. 2 =  average of both . **DEFAULT: 0**        | N/A |
+| [_steps] | Real | Achieve the desired speed in X amount of steps from birth, instead of considering total life.   . **DEFAULT: undefined (_mode applies)**       | N/A |
 
 Change a particle's acceleration by choosing the speed of the particle at the end of its life. This can be applied to either the slowest, shortest lived particles, to the fastest and longest lived or to an average of both. If the particle doesn't have a range of life or speed (the minimum and the maximum for both properties are the same) this is irrelevant.
 If a fixed amount of steps is defined this also overrides the life range.
@@ -272,8 +290,8 @@ If a fixed amount of steps is defined this also overrides the life range.
 | Argument      | Datatype      | Purpose       | Type       |
 | ------------- | ------------- |---------------|:-------------:|
 | _final_size | Array or Real | Final size desired, in percentage. can be an array [width,height] or a Real         | Live |
-| _mode | Real | 0 = apply in relation to smallest,shortest lived particle 1 = biggest, long-lived. 2 =  average of both. **DEFAULT: 0**        | N/A |
-| _steps | Real | Achieve the desired size in X amount of steps from birth, instead of considering total life.   . **DEFAULT: undefined (_mode applies)**       | N/A |
+| [_mode] | Real | 0 = apply in relation to smallest,shortest lived particle 1 = biggest, long-lived. 2 =  average of both. **DEFAULT: 0**        | N/A |
+| [_steps] | Real | Achieve the desired size in X amount of steps from birth, instead of considering total life.   . **DEFAULT: undefined (_mode applies)**       | N/A |
 
 Change a particle's size change per step by choosing the relative size of the particle at the end of its life. This can be applied to either the smallest, shortest lived particles, to the biggest and longest lived or to an average of both. If the particle doesn't have a range of life or size(the minimum and the maximum for both properties are the same) this is irrelevant.
 If a fixed amount of steps is defined this also overrides the life range.
@@ -285,8 +303,8 @@ An array can be supplied to have different final sizes in width and height.
 | ------------- | ------------- |---------------|:-------------:|
 | _revolutions | Real | Total amount of revolutions (spins on its own axis)         | Live |
 | _cw|  Real | Clockwise movement (true) or Counter-clockwise (false)        | Live |
-| _mode | Real | 0 = apply in relation to shortest lived particle 1 = longest-lived. 2 =  average of both. **DEFAULT: 0**        | N/A |
-| _steps | Real | Revolutions over X amount of steps from birth instead of taking the whole life of the particle into account.   . **DEFAULT: undefined (_mode applies)**       | N/A |
+| [_mode] | Real | 0 = apply in relation to shortest lived particle 1 = longest-lived. 2 =  average of both. **DEFAULT: 0**        | N/A |
+| [_steps] | Real | Revolutions over X amount of steps from birth instead of taking the whole life of the particle into account.   . **DEFAULT: undefined (_mode applies)**       | N/A |
 
 Choose a particle's total amount of spins by changing its rate of change, measured in degrees. This changes the orientation of the particle.
 
@@ -295,12 +313,11 @@ Choose a particle's total amount of spins by changing its rate of change, measur
 | Argument      | Datatype      | Purpose       | Type       |
 | ------------- | ------------- |---------------|:-------------:|
 | _arc | Real | The arc described by the particle's trajectory before accounting for acceleration or gravity. 0 =  linear, 1 = full circle         | Live |
-| _mode | Real | 0 = apply in relation to slowest,shortest lived particle 1 = fastest, long-lived. 2 =  average of both. **DEFAULT: 0**        | N/A |
-| _steps | Real | Achieve the desired arc in X amount of steps from birth, instead of considering total life.   . **DEFAULT: undefined (_mode applies)**       | N/A |
+| [_mode] | Real | 0 = apply in relation to slowest,shortest lived particle 1 = fastest, long-lived. 2 =  average of both. **DEFAULT: 0**        | N/A |
+| [_steps] | Real | Achieve the desired arc in X amount of steps from birth, instead of considering total life.   . **DEFAULT: undefined (_mode applies)**       | N/A |
 
 Changes a particle's trajectory (direction) by changing its rate of change in degrees per step. An arc of 0 means no change, an arc of 1 means a complete circle. The arc can be negative to turn to the other side, or be more than 1 to make the particle perform smaller "orbits". This can be applied to either the smallest, shortest lived particles, to the biggest and longest lived or to an average of both. If the particle doesn't have a range of life or size(the minimum and the maximum for both properties are the same) this is irrelevant.
 If a fixed amount of steps is defined this also overrides the life range.
 
 ### reset
-It resets ALL basic values to the stored values. You can change every particle's properties by using the built-in GM particle functions, but those values can't be read and won't be stored anywhere.
-
+It resets ALL basic values to the stored values and updates the subparticle if there is one.
