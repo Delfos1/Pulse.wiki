@@ -10,6 +10,19 @@ or
 
 `emitter.part_type.set_size([.2,1],3).set_sprite(s_sprite)`
 
+# Member Variables
+
+A `particle` will contain the following variables:
+
+
+# Function List
+
+| Variable      | Datatype      | Purpose       |
+| ------------- | ------------- |:-------------:|
+|          |    |  |
+|          |    |  |
+
+
 ## Basic Properties
 
 ### .set_size
