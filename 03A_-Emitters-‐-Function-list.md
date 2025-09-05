@@ -1,11 +1,40 @@
 # Creator
 
-pulse_local_emitter(__part_system=__PULSE_DEFAULT_SYS_NAME,__part_type=__PULSE_DEFAULT_PART_NAME,_radius_external=50,anim_curve = undefined)
+`pulse_emitter([__part_system],[__part_type],[anim_curve])` **constructor**
 
-# Important Properties
+| Argument      | Datatype      | Purpose       |
+| ------------- | ------------- |:-------------:|
+| [__part_system]| String or Pulse System Struct  | A pulse System, or the name as a string if the system has been stored. By default it creates a new system with the default name.|
+| [__part_type] | String or Pulse Particle Struct          |  pulse Particle, or the name as a string if the particle has been stored. By default it creates a new particle with the default name. |
+| [anim_curve ]    | Asset.AnimationCurve          | n animation curve that contains one or all of the following channels: "v_coord" , "u_coord" , "speed", "life" , "orient", "size_x", "size_y" and "frame" . Providing this argument will make the property's distribution set to the animation curve. |
 
-force_to_edge
-alter_direction
+# Member Variables
+
+| Argument      | Datatype      | Purpose       |
+| ------------- | ------------- |:-------------:|
+| name        | Path asset or Polyline array  | PathPlus that the instance will be following|
+| part_system    |           |  |
+| part_type    |           |  |
+| stencil_mode    |           |  |
+| form_mode     |           |  |
+| path    |           |  |
+| path_res    |           |  |
+| path_local    |           |  |
+| stencil_profile    |           |  |
+| _channel_01    |           |  |
+| _channel_01    |           |  |
+| _channel_01    |           |  |
+| stencil_tween    |           |  |
+| radius_external    |           |  |
+| [xrelative]    |           |  |
+| [xrelative]    |           |  |
+| [xrelative]    |           |  |
+| [xrelative]    |           |  |
+| [xrelative]    |           |  |
+| [xrelative]    |           |  |
+| [xrelative]    |           |  |
+| [xrelative]    |           |  |
+| [xrelative]    |           |  |
 
 # Emitter Settings
 
