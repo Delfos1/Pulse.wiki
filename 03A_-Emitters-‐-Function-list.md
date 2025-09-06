@@ -15,9 +15,9 @@
 | name          | Path asset or Polyline array  | PathPlus that the instance will be following|
 | part_system   |  Pulse System Struct          | A reference to the System |
 | part_type     |   Pulse Particle Struct       | A reference to the Particle |
-| stencil_mode  |                               |  |
-| form_mode     |  Real (Enum)                  |  |
-| path          |   Path Asset or PathPlus Struct        |  |
+| stencil_mode  |  Real (Enum)                  |  The stencil can be set to different modes : PULSE_STENCIL.INTERNAL (10) .EXTERNAL (11) .A_TO_B (12) .NONE (13)  |
+| form_mode     |  Real (Enum)                  | The form can be set to different modes : PULSE_FORM.PATH (5) .ELLIPSE (6) .LINE (7) |
+| path          |   Path Asset or PathPlus Struct        | Contains a reference to a Path asset or to a PathPlus |
 | path_res      |   Real                        | Contains the Path resolution |
 | path_local    |  Bool                         | Whether the Path is interpreted locally (first point at the emitter's x and y) or not (x and y coordinates at room space) |
 | stencil_profile    |  Animation Curve         | An animation curve containing 3 channels, 2 dedicated to the stencil and one dedicated to collisions |
@@ -36,28 +36,125 @@
 | line           |    Array(Real)               | An array [x,y] representing the relative coordinate of the second point of a Line emitter, in pixels from the origin |
 | boundary       |   Real (Enum)                 |  |
 | alter_direction|  Bool                         | Whether the emitter alters the direction property of the particles (true) or not (false)  |
-| x_focal_point  |    Real                       |  |
-| y_focal_point  |    Real                       |  |
-| x_scale    |           |  |
-| y_scale    |           |  |
-| stencil_offset   |           |  |
-| direction_range	    |           |  |
-| [xrelative]    |           |  |
-| [xrelative]    |           |  |
-| [xrelative]    |           |  |
+| x_focal_point  |    Real                       | The x coordinate of the focal point of the emitter, measured in pixels relative to the emitter |
+| y_focal_point  |    Real                       | The y coordinate of the focal point of the emitter, measured in pixels relative to the emitter |
+| x_scale        |    Real                       | The X axis of the scale of the emitter |
+| y_scale        |    Real                       | The Y axis of the scale of the emitter |
+| stencil_offset   |    Real                     | A number from 0 to 1 representing the offset for the stencil, in the U axis. |
+| direction_range|   Array                       | An array [min,max] where 0 is a degree equivalent to the normal at the spawn point (away from the origin), 90 is transversal and 180 is along the normal towards the origin. Expressed in degrees |
+| displacement_map    |   Struct        | Contains a struct with a buffered image to use as a displacement map |
+| color_map      |    Struct       | Contains a struct with a buffered image to use as a color map |
+| forces         |    Array       | An array containing references to Pulse Forces |
+| collisions     |    Array       | An array containing references to any colliding entities |
+| is_colliding   |    Bool        | Whether the emitter is colliding or not |
+| colliding_entities | Array      | An array containing references to all entities currently colliding with the emitter |
+| distr_along_v_coord / u_coord    |  Real(enum)    | Both U and V axis can be distributed in ways other than random: PULSE_DISTRIBUTION.RANDOM (20) .ANIM_CURVE (21)	.EVEN (22) |
+| divisions_v / u   |   Real       | When the distribution is even, this variable stores how many divisions per axis there are. |
+| divisions_v_offset / _u_offset   |  Real    | A number from 0 to 1  |
 
-# Emitter Settings
+# Functions
 
-set_stencil(__ac_curve,__ac_channel,_channel=-1,_mode=PULSE_STENCIL.EXTERNAL)
-set_tween_stencil(__ac_curve_a,_ac_channel_a,__ac_curve_b,_ac_channel_b,_mode=PULSE_STENCIL.A_TO_B)	
-set_stencil_offset(_offset)
-set_mask(_mask_start,_mask_end)
-set_radius(_radius_internal,_radius_external)
-set_direction_range(_direction_min,_direction_max)	
-even_distrib(_along_u=true,_divisions_u=1,_along_v=true,_divisions_v=1)
-set_transform(_scalex=scalex,_scaley=scaley)
+### .set_particle_type
+`.set_particle_type.(_particle)`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:-------------:|
+| _particle | Pulse Particle  | The Pulse Particle to use with the emitter |
 
-set_focal_point(_x,_y)
+Changes the Particle of the emitter.
+
+### .set_system
+`.set_system.(_system)`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:-------------:|
+| _system | Pulse System  | The Pulse System to use with the emitter |
+
+Changes the System of the emitter.
+
+### .set_stencil
+`set_stencil.(__ac_curve,__ac_channel,_mode=PULSE_STENCIL.EXTERNAL,[_to_channel]=false)`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:-------------:|
+| __ac_curve | Asset Animation Curve  | An Animation curve |
+| __ac_channel| String or Real  | Channel's string name or number |
+| [_mode] | Real (enum)  | The mode in which the curves will tween. It must be an enum of PULSE_STENCIL: INTERNAL, EXTERNAL, A_TO_B	, or NONE	. DEFAULT : A_TO_B . DEFAULT: PULSE_STENCIL.EXTERNAL |
+| [_to_channel] | Bool  | There are two channels, A (false) or B (true). DEFAULT: False |
+
+### .set_stencil_tween
+`.set_stencil_tween(_tween)`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:-------------:|
+| _tween| Real  | A number from 0 to 1. Any lower or higher values will be automatically wrapped around |
+
+Sets the tween to be applied between Stencils A and B
+	
+### .set_stencil_offset()
+`.set_stencil_offset(_offset)`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:-------------:|
+| _offset       | Real  | A number from 0 to 1. Any lower or higher values will be automatically wrapped around |
+
+Sets the offset of the stencils along the U axis.
+
+### .set_u_mask
+`.set_u_mask(_mask_start,_mask_end)`
+
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:-------------:|
+| _mask_start   | Real  | A number from 0 to 1. Defines the start of the mask along the U axis |
+| _mask_end     | Real  | A number from 0 to 1. Defines the end of the mask along the U axis |
+
+Sets the mask on the U axis. A mask defines a range in which particles can spawn.
+
+### .set_v_mask
+`.set_v_mask(_mask_start,_mask_end)`
+
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:-------------:|
+| _mask_start   | Real  | A number from 0 to 1. Defines the start of the mask along the V axis |
+| _mask_end     | Real  | A number from 0 to 1. Defines the end of the mask along the V axis |
+
+Sets the mask on the V axis. A mask defines a range in which particles can spawn.
+
+### .set_radius(_radius_internal,_radius_external)
+`.set_radius(_radius_internal,_radius_external,[_edge_internal],[_edge_external])`
+
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:-------------:|
+| _mask_start   | Real  | A number from 0 to 1. Defines the start of the mask along the V axis |
+| _mask_end     | Real  | A number from 0 to 1. Defines the end of the mask along the V axis |
+
+### .set_direction_range(_direction_min,_direction_max)	
+`.set_direction_range(_direction_min,[_direction_max])`
+
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:-------------:|
+| _mask_start   | Real  | A number from 0 to 1. Defines the start of the mask along the V axis |
+| _mask_end     | Real  | A number from 0 to 1. Defines the end of the mask along the V axis |
+
+### .set_scale([_scalex],[_scaley])
+`.set_scale([_scalex],[_scaley])`
+
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:-------------:|
+| _mask_start   | Real  | A number from 0 to 1. Defines the start of the mask along the V axis |
+| _mask_end     | Real  | A number from 0 to 1. Defines the end of the mask along the V axis |
+
+
+### .set_focal_point()
+`.set_focal_point(_x,_y)`
+
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:-------------:|
+| _mask_start   | Real  | A number from 0 to 1. Defines the start of the mask along the V axis |
+| _mask_end     | Real  | A number from 0 to 1. Defines the end of the mask along the V axis |
+
+### .set_boundaries()
+`.set_boundaries(_mode)`
+
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:-------------:|
+| _mask_start   | Real  | A number from 0 to 1. Defines the start of the mask along the V axis |
+
 set_displacement_map(_map)
 set_color_map(_map,_blend=1)
 
