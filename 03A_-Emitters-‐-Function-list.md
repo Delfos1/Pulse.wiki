@@ -115,7 +115,7 @@ Sets the mask on the U axis. A mask defines a range in which particles can spawn
 
 Sets the mask on the V axis. A mask defines a range in which particles can spawn.
 
-### .set_radius(_radius_internal,_radius_external)
+### .set_radius
 `.set_radius(_radius_internal,_radius_external,[_edge_internal],[_edge_external])`
 
 | Argument      | Datatype      | Description      |
@@ -123,7 +123,7 @@ Sets the mask on the V axis. A mask defines a range in which particles can spawn
 | _mask_start   | Real  | A number from 0 to 1. Defines the start of the mask along the V axis |
 | _mask_end     | Real  | A number from 0 to 1. Defines the end of the mask along the V axis |
 
-### .set_direction_range(_direction_min,_direction_max)	
+### .set_direction_range	
 `.set_direction_range(_direction_min,[_direction_max])`
 
 | Argument      | Datatype      | Description      |
@@ -131,7 +131,7 @@ Sets the mask on the V axis. A mask defines a range in which particles can spawn
 | _mask_start   | Real  | A number from 0 to 1. Defines the start of the mask along the V axis |
 | _mask_end     | Real  | A number from 0 to 1. Defines the end of the mask along the V axis |
 
-### .set_scale([_scalex],[_scaley])
+### .set_scale
 `.set_scale([_scalex],[_scaley])`
 
 | Argument      | Datatype      | Description      |
@@ -140,7 +140,7 @@ Sets the mask on the V axis. A mask defines a range in which particles can spawn
 | _mask_end     | Real  | A number from 0 to 1. Defines the end of the mask along the V axis |
 
 
-### .set_focal_point()
+### .set_focal_point
 `.set_focal_point(_x,_y)`
 
 | Argument      | Datatype      | Description      |
@@ -148,7 +148,7 @@ Sets the mask on the V axis. A mask defines a range in which particles can spawn
 | _mask_start   | Real  | A number from 0 to 1. Defines the start of the mask along the V axis |
 | _mask_end     | Real  | A number from 0 to 1. Defines the end of the mask along the V axis |
 
-### .set_boundaries()
+### .set_boundaries
 `.set_boundaries(_mode)`
 
 | Argument      | Datatype      | Description      |
