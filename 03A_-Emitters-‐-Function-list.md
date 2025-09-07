@@ -54,6 +54,8 @@
 
 # Functions
 
+## Components
+
 ### .set_particle_type
 `.set_particle_type.(_particle)`
 | Argument      | Datatype      | Description      |
@@ -69,6 +71,31 @@ Changes the Particle of the emitter.
 | _system | Pulse System  | The Pulse System to use with the emitter |
 
 Changes the System of the emitter.
+
+## Form
+
+### .form_path
+`.form_path(_path,[_local])`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:-------------:|
+| _path| Asset Path or PathPlus | Path asset or a PathPlus to use as the emitter.  |
+| _path| Bool | Whether the path is interpreted as local (first point is at the emitter coordinates) or at room space. Default: True |
+
+Sets a path as the form of the emitter. The transversal of a path will go along the curve, from point 0 towards the last point. The normal will point 90 degrees from the transversal ( if point 0 is to the left and point 1 to the right, the normal will go "up").
+
+### .form_line
+`.form_line(x_point_b,y_point_b)`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:-------------:|
+| x_point_b| Real  | X coordinate of the Point B of the line, RELATIVE to the position of the emitter |
+| y_point_b| Real  | Y coordinate of the Point B of the line, RELATIVE to the position of the emitter |
+
+Sets the form of the emitter as a line. Point A is the emitter's position. Point B is determined in the arguments, and it is a coordinate RELATIVE to the position of the emitter
+
+### .form_ellipse
+`.form_ellipse()`
+
+Sets the form of the emitter as an ellipse. It is the default shape of an emitter
 
 ### .set_stencil
 `set_stencil.(__ac_curve,__ac_channel,_mode=PULSE_STENCIL.EXTERNAL,[_to_channel]=false)`
@@ -120,24 +147,33 @@ Sets the mask on the V axis. A mask defines a range in which particles can spawn
 
 | Argument      | Datatype      | Description      |
 | ------------- | ------------- |:-------------:|
-| _mask_start   | Real  | A number from 0 to 1. Defines the start of the mask along the V axis |
-| _mask_end     | Real  | A number from 0 to 1. Defines the end of the mask along the V axis |
-
-### .set_direction_range	
-`.set_direction_range(_direction_min,[_direction_max])`
-
-| Argument      | Datatype      | Description      |
-| ------------- | ------------- |:-------------:|
-| _mask_start   | Real  | A number from 0 to 1. Defines the start of the mask along the V axis |
-| _mask_end     | Real  | A number from 0 to 1. Defines the end of the mask along the V axis |
+| _radius_internal| Real  | The internal radius defines an area in which particles won't spawn, measured in pixels from the origin. An exception for this is in the case of a Path emitter, in which a negative internal radius will extend the emitter's area to the other side of the path. |
+| _radius_external| Real  | The external radius defines the area in which particles will spawn. Measured in pixels from the origin |
+| [_edge_internal] | Real  | The internal edge represents the internal boundary of the emitter, where particles will be limited to if desired. By default it is equal to the internal radius. |
+| [_edge_external]     | Real  | The external edge represents the external boundary of the emitter, where particles will be limited to if desired. By default it is equal to the external radius. |
 
 ### .set_scale
 `.set_scale([_scalex],[_scaley])`
 
 | Argument      | Datatype      | Description      |
 | ------------- | ------------- |:-------------:|
-| _mask_start   | Real  | A number from 0 to 1. Defines the start of the mask along the V axis |
-| _mask_end     | Real  | A number from 0 to 1. Defines the end of the mask along the V axis |
+| [_scalex]| Real  | A number from 0 to 1. Defines the start of the mask along the V axis |
+| [_scaley]| Real  | A number from 0 to 1. Defines the end of the mask along the V axis |
+
+## Direction alteration
+
+### .set_direction_range	
+`.set_direction_range(_direction_min,[_direction_max])`
+
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:-------------:|
+| _direction_min| Real  | An angle where 0 is a degree equivalent to the normal at the spawn point (away from the origin), 90 is transversal and 180 is along the normal towards the origin. Expressed in degrees |
+| [_direction_max]| Real  | An angle where 0 is a degree equivalent to the normal at the spawn point (away from the origin), 90 is transversal and 180 is along the normal towards the origin. Expressed in degrees. By Default it is equal to the minimum. |
+
+The direction range determines the direction relative to the normal that the particles will take. This means that 0 is a degree equivalent to the normal at the spawn point (away from the origin), 90 is transversal and 180 is along the normal towards the origin, etc.
+The min/max range is random.
+
+
 
 
 ### .set_focal_point
@@ -158,26 +194,20 @@ Sets the mask on the V axis. A mask defines a range in which particles can spawn
 set_displacement_map(_map)
 set_color_map(_map,_blend=1)
 
-# Form
 
-form_path(_path)
-form_line(x_point_b,y_point_b)
+## Distributions
 
-# Distributions
+set_distribution_speed(
+set_distribution_life(
+set_distribution_u(
+set_distribution_v(
 
-set_distribution_speed(anim_curve,channel)
-set_distribution_life(anim_curve,channel)
-set_distribution_u(anim_curve,channel)
-set_distribution_v(anim_curve,channel)
-
-# Forces
+## Forces
 add_local_force(_force)
 remove_local_force(_force)
 
 # Emit (Burst)
 
-pulse(_amount_request,x,y,_cache=false)
-pulse_from_cache(_amount,x,y,_cache)
 
 # Others
 
