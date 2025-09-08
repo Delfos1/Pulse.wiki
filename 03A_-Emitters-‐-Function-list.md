@@ -212,26 +212,90 @@ An animation curve can be supplied without a link, in which case it will modulat
 The weight acts as a percentage for the input distribution. It can be set to negative to invert the relationship between the distribution and the property. It can also be an array [0,0,0,0] for Displacement and Color Maps, one weight for each color channel [r,g,b,a].
 
 ### .set_distribution_u
+`.set_distribution_u([_mode],[_input])`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:----------------:|
+| [[_mode]]| Real(enum) | Distribution mode. It can be PULSE_DISTRIBUTION.ANIM_CURVE or PULSE_DISTRIBUTION.EVEN . Default: .PULSE_DISTRIBUTION.RANDOM  |
+| [_input]| Array or Real | If mode is Anim_curve or Linked, supply an array containing [curve,channel], with the channel as a real or a string. If mode is Even, supply an integer. |
+
+Sets the type of distribution for the U coordinate of the particles. 
+
 ### .set_distribution_v
+`.set_distribution_v([_mode],[_input])`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:----------------:|
+| [[_mode]]| Real(enum) | Distribution mode. It can be PULSE_DISTRIBUTION.ANIM_CURVE or PULSE_DISTRIBUTION.EVEN . Default: .PULSE_DISTRIBUTION.RANDOM  |
+| [_input]| Array or Real | If mode is Anim_curve or Linked, supply an array containing [curve,channel], with the channel as a real or a string. If mode is Even, supply an integer. |
+
+Sets the type of distribution for the V coordinate of the particles. 
+
 ### .set_distribution_speed
 `.set_distribution_speed([_curve],[_link_to],[_weight])`
 | Argument      | Datatype      | Description      |
-| ------------- | ------------- |:-------------:|
+| ------------- | ------------- |:----------------:|
 | [_curve]| Array | Supply an array containing [curve,channel], with the channel as a real or a string, or leave undefined to not assign a curve. |
-| [_link_to]| Real(enum)| Requires one of the following: PULSE_LINK_TO.U_COORD(50), .V_COORD(51), .PATH_SPEED(52), .SPEED(53), .DIRECTION(54), DISPL_MAP(55), .NONE(57). Default: PULSE_LINK_TO.NONE |
+| [_link_to]| Real(enum)| Requires one of the following: PULSE_LINK_TO.U_COORD(50), .V_COORD(51), .PATH_SPEED(52), .DIRECTION(54), DISPL_MAP(55), .NONE(57). Default: PULSE_LINK_TO.NONE |
 | [_weight]| Real or Array | Defines the intensity of the distribution set. For Displacement Maps, it allows to set different weights for different colors, with an array size 4. |
 
 Sets the type of distribution for the speed of the particles. 
 
-
 ### .set_distribution_life
+`.set_distribution_life([_curve],[_link_to],[_weight])`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:----------------:|
+| [_curve]| Array | Supply an array containing [curve,channel], with the channel as a real or a string, or leave undefined to not assign a curve. |
+| [_link_to]| Real(enum)| Requires one of the following: PULSE_LINK_TO.U_COORD(50), .V_COORD(51), .PATH_SPEED(52), .SPEED(53), .DIRECTION(54), DISPL_MAP(55), .NONE(57). Default: PULSE_LINK_TO.NONE |
+| [_weight]| Real or Array | Defines the intensity of the distribution set. For Displacement Maps, it allows to set different weights for different colors, with an array size 4. |
+
+Sets the type of distribution for the life of the particles. 
+
+### .set_distribution_orientation
+`.set_distribution_orientation([_curve],[_link_to],[_weight])`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:----------------:|
+| [_curve]| Array | Supply an array containing [curve,channel], with the channel as a real or a string, or leave undefined to not assign a curve. |
+| [_link_to]| Real(enum)| Requires one of the following: PULSE_LINK_TO.U_COORD(50), .V_COORD(51), .PATH_SPEED(52), .SPEED(53), .DIRECTION(54), DISPL_MAP(55), .NONE(57). Default: PULSE_LINK_TO.NONE |
+| [_weight]| Real or Array | Defines the intensity of the distribution set. For Displacement Maps, it allows to set different weights for different colors, with an array size 4. |
+
+Sets the type of distribution for the orientation of the particles. 
+
+### .set_distribution_size
+`.set_distribution_size([_curve],[_link_to],[_weight])`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:----------------:|
+| [_curve]| Array | Supply an array containing [curve,channel], with the channel as a real or a string, or leave undefined to not assign a curve. |
+| [_link_to]| Real(enum)| Requires one of the following: PULSE_LINK_TO.U_COORD(50), .V_COORD(51), .PATH_SPEED(52), .SPEED(53), .DIRECTION(54), DISPL_MAP(55), .NONE(57). Default: PULSE_LINK_TO.NONE |
+| [_weight]| Real or Array | Defines the intensity of the distribution set. For Displacement Maps, it allows to set different weights for different colors, with an array size 4. |
+
+Sets the type of distribution for the size of the particles. 
+
+### .set_distribution_frame
+`.set_distribution_frame([_curve],[_link_to],[_weight])`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:----------------:|
+| [_curve]| Array | Supply an array containing [curve,channel], with the channel as a real or a string, or leave undefined to not assign a curve. |
+| [_link_to]| Real(enum)| Requires one of the following: PULSE_LINK_TO.U_COORD(50), .V_COORD(51), .PATH_SPEED(52), .SPEED(53), .DIRECTION(54), DISPL_MAP(55), .NONE(57). Default: PULSE_LINK_TO.NONE |
+| [_weight]| Real or Array | Defines the intensity of the distribution set. For Displacement Maps, it allows to set different weights for different colors, with an array size 4. |
+
+Sets the type of distribution for the frame of the particles' sprite. 
+
+### .set_distribution_color_mix
+`.set_distribution_color_mix( _color_A, _color_B,_curve,[_link_to],[_weight],[_color_mode])`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:----------------:|
+| _color_A| Color | Color A |
+| _color_B| Color | Color B |
+| [_curve]| Array | Supply an array containing [curve,channel], with the channel as a real or a string, or leave undefined to not assign a curve. |
+| [_link_to]| Real(enum)| Requires one of the following: PULSE_LINK_TO.U_COORD(50), .V_COORD(51), .PATH_SPEED(52), .SPEED(53), .DIRECTION(54), DISPL_MAP(55), COLOR_MAP(56), .NONE(57). Default: PULSE_LINK_TO.NONE |
+| [_weight]| Real or Array | Defines the intensity of the distribution set. For Displacement Maps, it allows to set different weights for different colors, with an array size 4. |
+| [_color_mode]| Real(enum) |  It can be PULSE_COLOR.A_TO_B_HSV , PULSE_COLOR.A_TO_B_RGB or PULSE_COLOR.COLOR_MAP. PULSE_COLOR.NONE by default |
+
+Overrides the coloring for the particles using two colors and linking them to another property. The modes that can be used are RGB, HSV or Color Map.
 
 
 ## Forces
 add_local_force(_force)
 remove_local_force(_force)
-
-# Emit (Burst)
 
 
 # Others
