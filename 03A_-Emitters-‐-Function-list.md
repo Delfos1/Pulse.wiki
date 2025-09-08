@@ -142,6 +142,15 @@ Sets the mask on the U axis. A mask defines a range in which particles can spawn
 
 Sets the mask on the V axis. A mask defines a range in which particles can spawn.
 
+### .set_mask_spread
+`.set_mask_spread(_direction, _spread_angle)`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:-------------:|
+| _direction    | Real  | Defines the direction of the U mask in an elliptical emitter, in degrees. |
+| _spread_angle | Real  | Defines the spread of the U mask in an elliptical emitter, in degrees. |
+
+A convenience function made for elliptical emitters, although it will work on any mask in the U axis. It takes a degree `direction` and a total spread angle and calculates where the start and end of the mask is automatically.
+
 ### .set_radius
 `.set_radius(_radius_internal,_radius_external,[_edge_internal],[_edge_external])`
 
@@ -173,34 +182,50 @@ Sets the mask on the V axis. A mask defines a range in which particles can spawn
 The direction range determines the direction relative to the normal that the particles will take. This means that 0 is a degree equivalent to the normal at the spawn point (away from the origin), 90 is transversal and 180 is along the normal towards the origin, etc.
 The min/max range is random.
 
-
-
-
 ### .set_focal_point
 `.set_focal_point(_x,_y)`
 
 | Argument      | Datatype      | Description      |
 | ------------- | ------------- |:-------------:|
-| _mask_start   | Real  | A number from 0 to 1. Defines the start of the mask along the V axis |
-| _mask_end     | Real  | A number from 0 to 1. Defines the end of the mask along the V axis |
+| _x     | Real  | X coordinate relative to the emitter's position |
+| _y     | Real  | Y coordinate relative to the emitter's position |
+
+Setting the focal point to anything but `0,0` will activate the property, which changes the normal/transversals of the emitter to the focal point's coordinate. In an ellipse this can look just as the "center" of the emitter moving around. In a Path or Line emitter it will completely change the direction of the particles.
 
 ### .set_boundaries
 `.set_boundaries(_mode)`
 
 | Argument      | Datatype      | Description      |
 | ------------- | ------------- |:-------------:|
-| _mask_start   | Real  | A number from 0 to 1. Defines the start of the mask along the V axis |
+| _mode| Real (enum)  | The mode used to cull or modify the particles that go beyond the boundary edge of the emitter. Must be one of the following: 	PULSE_BOUNDARY.NONE	(40),	SPEED(41), LIFE(42), FOCAL_SPEED(43), FOCAL_LIFE(44) |
 
-set_displacement_map(_map)
-set_color_map(_map,_blend=1)
+There are essentially two modes to alter particles so they conform to the boundaries of the emitter:
+1. Life : Will alter the life of the particle so it dies at the boundary.
+2. Speed : Will change the speed of the particle so it dies at the boundary. It won't change the acceleration of the particle, as that is a Live property.
 
+Having acceleration, direction change or gravity will make the boundary less effective. The `FOCAL` variants only work when the particle is travelling **towards** the Focal point, to stop them there.
 
 ## Distributions
 
-set_distribution_speed(
-set_distribution_life(
-set_distribution_u(
-set_distribution_v(
+All of the distributions are taken as a range between their min and max values and the min and max values of the property they are altering. This relation is linear, unless an animation curve is supplied.
+An animation curve can be supplied without a link, in which case it will modulate the randomness.
+The weight acts as a percentage for the input distribution. It can be set to negative to invert the relationship between the distribution and the property. It can also be an array [0,0,0,0] for Displacement and Color Maps, one weight for each color channel [r,g,b,a].
+
+### .set_distribution_u
+### .set_distribution_v
+### .set_distribution_speed
+`.set_distribution_speed([_curve],[_link_to],[_weight])`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:-------------:|
+| [_curve]| Array | Supply an array containing [curve,channel], with the channel as a real or a string, or leave undefined to not assign a curve. |
+| [_link_to]| Real(enum)| Requires one of the following: PULSE_LINK_TO.U_COORD(50), .V_COORD(51), .PATH_SPEED(52), .SPEED(53), .DIRECTION(54), DISPL_MAP(55), .NONE(57). Default: PULSE_LINK_TO.NONE |
+| [_weight]| Real or Array | Defines the intensity of the distribution set. For Displacement Maps, it allows to set different weights for different colors, with an array size 4. |
+
+Sets the type of distribution for the speed of the particles. 
+
+
+### .set_distribution_life
+
 
 ## Forces
 add_local_force(_force)
