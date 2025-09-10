@@ -310,6 +310,23 @@ Sets the type of distribution for the frame of the particles' sprite. Min and Ma
 
 Overrides the coloring for the particles using two colors and linking them to another property. The modes that can be used are RGB, HSV or Color Map. RGB will interpolate the color channels, HSV will interpolate the Hue, Saturation and Value of the colors provided. `COLOR_MAP` will read color information from a previously loaded Color Map and lerp that with Color A, depending on the weight (A == 0, Color Map == 1). `COLOR_MAP` will also alter the size of the particle depending on the alpha from the Color Map and the weight ( size unchanged == 0, Color Map Alpha == 1)
 
+## Displacement Maps
+
+### .set_diplacement_map
+`.set_diplacement_map(_map)`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:----------------:|
+| _map          | Sprite Buffer | Buffered sprite created using buffer_from_sprite() or buffer_from_surface() or Dragonite's Macaw  |
+
+Sets a sprite to be used as a displacement map.
+
+### .set_color_map
+`.set_color_map(_map)`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:----------------:|
+| _map          | Sprite Buffer | Buffered sprite created using buffer_from_sprite() or buffer_from_surface() or Dragonite's Macaw  |
+
+Sets a sprite to be used as a color map.
 
 ## Forces
 
@@ -319,19 +336,46 @@ Overrides the coloring for the particles using two colors and linking them to an
 | ------------- | ------------- |:----------------:|
 | _force| Pulse Force | A local or global Pulse Force  |
 
+Adds a force to the current emitter. Force must be a Pulse Force
+
 ### .remove_force
 `.remove_force(_force)`
 | Argument      | Datatype      | Description      |
 | ------------- | ------------- |:----------------:|
 | _force| Pulse Force | A local or global Pulse Force  |
 
+Removes a force already applied to the current emitter. Force must be a Pulse Force
+
 ## Collisions
 
 ### .add_collisions
+`.add_collisions(_object)`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:----------------:|
+| _object       | Multiple      | Can be an object, instance, tile or any valid ID that can be used in GM's collision functions  |
+
+Adds a collision element to be checked by the collision function.
 
 ### .remove_collisions
+`.remove_collisions(_object)`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:----------------:|
+| _object       | IDs           | Can be an object, instance, tile or any valid ID that can be used in GM's collision functions  |
+
+Removes a collision element that was added previously
 
 ### .check_collisions
+`.check_collisions(x,y,_collision_obj=collisions, _occlude = true, _prec = false , _rays = 32 )`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:----------------:|
+| x             | Real          | X room coordinate to use to check for the collision.   |
+| y             | Real          | Y room coordinate to use to check for the collision.  |
+| [_collision_obj]   | IDs      | Objects to check for the collision. Any collideable element that can regularly be an argument for collision functions, or can be left blank to use the internal emitter list.  |
+| [_occlude ]   | Bool          | Whether the collision will affect the emitter (true) or not (false). DEFAULT: True  |
+| [_prec ]      | Bool          | Whether the collision is precise (true, slow) or not (false, fast). DEFAULT: False |
+| [_rays ]      | Real          | Amount of rays emitted to create a stencil collision. More rays make for a more precise emitter shape. . DEFAULT: 32 |
+
+Checks for collisions with the emitter and can generate a modified stencil which adapts to colliding objects. Returns an array that contains the IDs of all colliding instances .
 
 # Others
 
