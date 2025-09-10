@@ -33,47 +33,6 @@ Once you have a map loaded in, you can modify the way it is used by Pulse withou
 
 These can be modified at runtime with almost no overhead, and can be very useful for generating moving effects or providing alternate versions of the effect without loading another image.
 
-# Displacement Maps
-
-Displacement Maps are intended to modify all properties of particles.
-
-## Function list
-
-### Property setters
-
-All property setters work with the same arguments:
-
-(_weight,_range=[0,1],_RGBA=[1,1,1,1])
-
-The weight argument establishes the influence over the particle. The range establishes the min and max values, and the RGBA establishes the influence of each channel on the property.
-The available properties are:
-
-* set_position
-
-* set_size
-
-* set_speed
-
-* set_orientation
-
-* set_life
-
-### Color setter
-
-* set_AB_color
-
-> (_color_A,_color_B,_color_mode= PULSE_COLOR.A_TO_B_RGB,_blend=1)
-
-*set_color_map(_blend)
-
-Color has some differences from the rest. For AB colors you can only use two colors that will interpolate from one to the other.
-The first 2 arguments must be colors, either the GM constants or a hex number. The color modes available are `PULSE_COLOR.A_TO_B_RGB` and `PULSE_COLOR.A_TO_B_HSV`. HSV values will be extracted from the colors provided.
-
-blend is the mix amount between the particle and the color. Essentially, it mixes it with white.
-
-You can also use the displacement color as a color map, which will work the same as a pure Color Map.
-
-
 # Color Maps
 
 Color Maps are intended to color each particle as its corresponding pixel in an image. This uses a different particle function that doesn't allow evolution (which means, the color is the same all through the particle's life). The only option available is blend, which you can set by `set_color_map(_blend)` or simply by changing the map's variable `color_blend`, like this:
