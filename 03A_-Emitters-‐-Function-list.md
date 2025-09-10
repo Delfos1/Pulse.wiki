@@ -116,7 +116,7 @@ Sets the form of the emitter as an ellipse. It is the default shape of an emitte
 
 Sets the tween to be applied between Stencils A and B
 	
-### .set_stencil_offset()
+### .set_stencil_offset
 `.set_stencil_offset(_offset)`
 | Argument      | Datatype      | Description      |
 | ------------- | ------------- |:-------------:|
