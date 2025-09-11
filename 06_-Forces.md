@@ -7,7 +7,7 @@ They are created by doing:
 
 `my_force = new pulse_force(10,-20,180,PULSE_FORCE.POINT,.5)`
 
-`emitter.add_local_force(my_force)`
+`emitter.add_force(my_force)`
 
 This will create a force at the relative position of +10 x and -50 y of the emitter, with particles changing their direction towards the center of the force (180 degrees) , but just influencing it by 50% (.5 weight).
 
