@@ -6,25 +6,23 @@
 
 You can also use the results of Dragonite's [Macaw](https://dragonite.itch.io/macaw), which generates a random Fractal Noise texture, as an input.
 
-2. Add the buffered sprite as a map to an Emitter using `.set_diplacement_map(image_map)` [link](https://github.com/Delfos1/Pulse/wiki/03A_-Emitters-%E2%80%90-Function-list#set_diplacement_map) or `.set_color_map(image_map)` [link](https://github.com/Delfos1/Pulse/wiki/03A_-Emitters-%E2%80%90-Function-list#set_color_map)
+2. Add the buffered sprite as a map to an Emitter using [.set_diplacement_map(image_map)](https://github.com/Delfos1/Pulse/wiki/03A_-Emitters-%E2%80%90-Function-list#set_diplacement_map) or [.set_color_map(image_map)](https://github.com/Delfos1/Pulse/wiki/03A_-Emitters-%E2%80%90-Function-list#set_color_map). Each Emitter can store one Displacement Map and one Color Map.
 
-Displacement Maps use the color information of the image to alter the following properties of a particles: position, size, speed, orientation, life and  color. While Color Maps only affect color.
-
-3. Apply the displacement or color map to a [distribution](https://github.com/Delfos1/Pulse/wiki/03A_-Emitters-%E2%80%90-Function-list#distributions)
+3. Apply the displacement or color map to a [distribution](https://github.com/Delfos1/Pulse/wiki/03A_-Emitters-%E2%80%90-Function-list#distributions). Displacement Maps use the color information of the image to alter the following properties of a particles: position, size, speed, orientation, life and  color. Color Maps affect the color of each individual particle to recreate the image.
 
 # Functions
 
 Once you have a map loaded in, you can modify the way it is used by Pulse without changing the buffer. You can do so with the following functions:
 These can be modified at runtime with no overhead, and can be very useful for generating moving effects or providing alternate versions of the effect without loading another image.
 
-###.set_uv_scale
+### .set_uv_scale
 `.set_uv_scale(u,v)`
 | Argument      | Datatype      | Purpose       |
 | ------------- | ------------- |:-------------:|
 |      u      |   Real   |   |
 |      v     |   Real  |   |
 
-###.set_offset
+### .set_offset
 `.set_offset(x,y)`
 | Argument      | Datatype      | Purpose       |
 | ------------- | ------------- |:-------------:|
