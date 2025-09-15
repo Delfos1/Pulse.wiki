@@ -19,14 +19,18 @@ These can be modified at runtime with no overhead, and can be very useful for ge
 `.set_uv_scale(u,v)`
 | Argument      | Datatype      | Purpose       |
 | ------------- | ------------- |:-------------:|
-|      u      |   Real   |   |
-|      v     |   Real  |   |
+|      u        |   Real        | Scale on the U axis. A positive number where 1 = 100% |
+|      v        |   Real        | Scale on the V axis. A positive number where 1 = 100% |
+
+Scales the map on either coordinate.
 
 ### .set_offset
 `.set_offset(x,y)`
 | Argument      | Datatype      | Purpose       |
 | ------------- | ------------- |:-------------:|
-|     x       |  Real   |   |
-|      y      |  Real   |   |
+|     x         |  Real         |  Offset of the x axis. A number between 0 and 1  |
+|      y        |  Real         |  Offset of the x axis. A number between 0 and 1  |
+
+Offsets the displacement map. The displacement map wraps around.
 
 
