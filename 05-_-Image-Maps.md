@@ -1,40 +1,34 @@
 # Creating and Using Image Maps
 
-First you need to create the buffer. For that you have to use the provided `buffer_from_sprite(_sprite,_subimage)` or `buffer_from_surface(_surface)` functions in the Draw event of an instance (usually the same as the one emitting) in this way:
+1. Generate a buffer from a sprite using `buffer_from_sprite(_sprite,_subimage)` or `buffer_from_surface(_surface)` functions in the Draw event of an instance in this way:
 
 `image_map = buffer_from_sprite(spr_name,0)`
 
-You can also use the results of Dragonite's _Macaw_ , which generates a random Fractal Noise texture, as Pulse's function was built around being compatible with it (which is why the buffer is internally called "noise").
+You can also use the results of Dragonite's [Macaw](https://dragonite.itch.io/macaw), which generates a random Fractal Noise texture, as an input.
 
-## How to use the maps with Pulse
-
-Once this is created, we need to add it to Pulse.
-An emitter has two slots for maps: a displacement map and a color map.
+2. Add the buffered sprite as a map to an Emitter using `.set_diplacement_map(image_map)` [link](https://github.com/Delfos1/Pulse/wiki/03A_-Emitters-%E2%80%90-Function-list#set_diplacement_map) or `.set_color_map(image_map)` [link](https://github.com/Delfos1/Pulse/wiki/03A_-Emitters-%E2%80%90-Function-list#set_color_map)
 
 Displacement Maps use the color information of the image to alter the following properties of a particles: position, size, speed, orientation, life and  color. While Color Maps only affect color.
 
-You set them by using:
+3. Apply the displacement or color map to a [distribution](https://github.com/Delfos1/Pulse/wiki/03A_-Emitters-%E2%80%90-Function-list#distributions)
 
-`set_displacement_map(image_map)`
-
-`set_color_map(image_map)`
-
-Maps have their own property setters that you can use like this:
-
-`emitter.displacement_map.set_size(1,[1,5],[0,0,0,1])`
-
-# UV Settings
+# Functions
 
 Once you have a map loaded in, you can modify the way it is used by Pulse without changing the buffer. You can do so with the following functions:
+These can be modified at runtime with no overhead, and can be very useful for generating moving effects or providing alternate versions of the effect without loading another image.
 
-`set_uv_scale(u,v)`
+###.set_uv_scale
+`.set_uv_scale(u,v)`
+| Argument      | Datatype      | Purpose       |
+| ------------- | ------------- |:-------------:|
+|      u      |   Real   |   |
+|      v     |   Real  |   |
 
-`set_offset(x,y)`
+###.set_offset
+`.set_offset(x,y)`
+| Argument      | Datatype      | Purpose       |
+| ------------- | ------------- |:-------------:|
+|     x       |  Real   |   |
+|      y      |  Real   |   |
 
-These can be modified at runtime with almost no overhead, and can be very useful for generating moving effects or providing alternate versions of the effect without loading another image.
 
-# Color Maps
-
-Color Maps are intended to color each particle as its corresponding pixel in an image. This uses a different particle function that doesn't allow evolution (which means, the color is the same all through the particle's life). The only option available is blend, which you can set by `set_color_map(_blend)` or simply by changing the map's variable `color_blend`, like this:
-
-`emitter.color_map.color_blend=.5`
