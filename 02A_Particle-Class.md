@@ -92,11 +92,12 @@ or you can provide a single value, like so:
 `particle.set_color(125,200,255,__PULSE_COLOR_MODE.RGB)` 
 
 You can't mix the two types, and you can't provide colors.
-
-__PULSE_COLOR_MODE.COLOR will use **one to three colors**, and interpolate them throughout the particles life.
-__PULSE_COLOR_MODE.RGB will use either **three values or three arrays**, corresponding to the minimum and maximum values of the Red,Green and Blue components
-__PULSE_COLOR_MODE.HSV will use either **three values or three arrays**, corresponding to the minimum and maximum values of the Hue,Saturation and Value components
-__PULSE_COLOR_MODE.MIX will use two **colors**, which will be mixed at random for each particle.
+| Mode | Input types |
+| ---- | :-------:|
+| __PULSE_COLOR_MODE.COLOR | will use **one to three colors**, and interpolate them throughout the particles life. |
+ |__PULSE_COLOR_MODE.RGB | will use either **three values or three arrays**, corresponding to the minimum and maximum values of the Red,Green and Blue components |
+|__PULSE_COLOR_MODE.HSV  | will use either **three values or three arrays**, corresponding to the minimum and maximum values of the Hue,Saturation and Value components |
+|__PULSE_COLOR_MODE.MIX |will use two **colors**, which will be mixed at random for each particle.|
 
 ### set_alpha
 `.set_life(alpha1,[allpha2],[alpha3])`
