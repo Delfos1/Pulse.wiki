@@ -2,6 +2,127 @@ Handler functions are the functions used to search, fetch, import, export or del
 
 # Function list
 
+### pulse_convert_particles
+`pulse_convert_particles(part_system)`
+
+| Argument      | Datatype      | Purpose       |
+| ------------- | ------------- |:-------------:|
+| part_system| Asset.GMParticleSystem | The particle system asset you wish to convert. |
+
+Convert particle assets made with the Particle Editor into Pulse Particles. The emitter configuration is not copied. Particles are named after the emitter they belong to and automatically stored.
+
+## Component Exists
+
+### pulse_exists_particle
+`pulse_exists_particle(_name )`
+
+> **Returns:** 1 = Exists in storage , 0 = Not found in storage ,-1 = Not a Pulse component, 2 = Non-stored component 
+
+| Argument      | Datatype      | Purpose       |
+| ------------- | ------------- |:-------------:|
+| _name | String or Struct | The string name or a variable containing a Particle struct |
+
+Checks if a particle exists in the storage with the name provided as string or if its a Particle component.
+
+### pulse_exists_system
+`pulse_exists_system(_name )`
+
+> **Returns:** 1 = Exists in storage , 0 = Not found in storage ,-1 = Not a Pulse component, 2 = Non-stored component 
+
+| Argument      | Datatype      | Purpose       |
+| ------------- | ------------- |:-------------:|
+| _name | String or Struct | The string name or a variable containing a System struct |
+
+Checks if a system exists in the storage with the name provided as string or if its a System component.
+
+### pulse_exists_emitter
+`pulse_exists_emitter(_name )`
+
+> **Returns:** 1 = Exists in storage , 0 = Not found in storage ,-1 = Not a Pulse component, 2 = Non-stored component 
+
+| Argument      | Datatype      | Purpose       |
+| ------------- | ------------- |:-------------:|
+| _name | String or Struct | The string name or a variable containing a Emitter struct |
+
+Checks if a emitter exists in the storage with the name provided as string or if its a Emitter component.
+
+## Clone
+
+### pulse_clone_particle
+`pulse_clone_particle(_particle,[__new_name] )`
+
+> **Returns:** Stored Pulse Struct
+
+| Argument      | Datatype      | Purpose       |
+| ------------- | ------------- |:-------------:|
+| _particle | Pulse Particle or String | The Particle to be cloned or the name of the particle. |
+| __new_name| String | Name for the particle clone. Default: undefined (same as origin particle, plus "_copy")|
+
+Duplicates a particle and stores it. Returns the new particle.
+
+### pulse_clone_system
+`pulse_clone_system(_system,[__new_name] )`
+
+> **Returns:** Stored Pulse Struct
+
+| Argument      | Datatype      | Purpose       |
+| ------------- | ------------- |:-------------:|
+| _system | Pulse System or String | The system to be cloned or the name of the system. |
+| __new_name| String | Name for the system clone. Default: undefined (same as origin system, plus "_copy")|
+
+Duplicates a system and stores it. Returns the new system.
+
+### pulse_clone_emitter
+`pulse_clone_emitter(_emitter)`
+
+> **Returns:** Local Pulse Emitter
+
+| Argument      | Datatype      | Purpose       |
+| ------------- | ------------- |:-------------:|
+| _emitter| Pulse Emitter or String | The emitter to be cloned or the name of the emitter. |
+
+Duplicates an emitter and returns it. It is not stored by default.
+
+## Destroy
+
+### pulse_destroy_particle
+`pulse_destroy_particle(_name )`
+
+> **Returns:** Bool
+
+| Argument      | Datatype      | Purpose       |
+| ------------- | ------------- |:-------------:|
+| _name | String or Struct | The string name or a variable containing a Particle struct |
+
+Destroys a particle both from the GameMaker index as from Pulse's storage. Returns true if it was destroyed or false if not.
+
+### pulse_destroy_system
+`pulse_destroy_system(_name )`
+
+> **Returns:** Bool
+
+| Argument      | Datatype      | Purpose       |
+| ------------- | ------------- |:-------------:|
+| _name | String or Struct | The string name or a variable containing a system struct |
+
+Destroys a system both from the GameMaker index as from Pulse's storage. Returns true if it was destroyed or false if not.
+
+### pulse_destroy_emitter
+`pulse_destroy_emitter(_name )`
+
+> **Returns:** Bool
+
+| Argument      | Datatype      | Purpose       |
+| ------------- | ------------- |:-------------:|
+| _name | String or Struct | The string name or a variable containing an emitter struct |
+
+Destroys an emitter both from the GameMaker index as from Pulse's storage. Returns true if it was destroyed or false if not.
+
+### pulse_destroy_all
+`pulse_destroy_all()`
+
+ Destroys all stored particle types, particle systems, and emitters.
+
 ## Store/Fetch
 
 ### pulse_store_particle
@@ -74,39 +195,3 @@ Emitters are not required to be stored globally. This is recommended if you wish
 | _name | String | The Emitter's name to be fetched. |
 
 Returns the stored component by name, or undefined if it doesn't exist.
-
-
-## Component Exists
-
-### pulse_exists_particle
-`pulse_exists_particle(_name )`
-
-> **Returns:** 1 = Exists in storage , 0 = Not found in storage ,-1 = Not a Pulse component, 2 = Non-stored component 
-
-| Argument      | Datatype      | Purpose       |
-| ------------- | ------------- |:-------------:|
-| _name | String or Struct | The string name or a variable containing a Particle struct |
-
-Checks if a particle exists in the storage with the name provided as string or if its a Particle component.
-
-### pulse_exists_system
-`pulse_exists_system(_name )`
-
-> **Returns:** 1 = Exists in storage , 0 = Not found in storage ,-1 = Not a Pulse component, 2 = Non-stored component 
-
-| Argument      | Datatype      | Purpose       |
-| ------------- | ------------- |:-------------:|
-| _name | String or Struct | The string name or a variable containing a System struct |
-
-Checks if a system exists in the storage with the name provided as string or if its a System component.
-
-### pulse_exists_emitter
-`pulse_exists_emitter(_name )`
-
-> **Returns:** 1 = Exists in storage , 0 = Not found in storage ,-1 = Not a Pulse component, 2 = Non-stored component 
-
-| Argument      | Datatype      | Purpose       |
-| ------------- | ------------- |:-------------:|
-| _name | String or Struct | The string name or a variable containing a Emitter struct |
-
-Checks if a emitter exists in the storage with the name provided as string or if its a Emitter component.
