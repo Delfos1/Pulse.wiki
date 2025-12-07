@@ -2,16 +2,17 @@
 
 These are the functions contained within any singular System struct. They are used to set different kind of properties. You use them like this:
 
-`system_local_var.set_update(false).set_draw(false)`
+```gml
 
-or
+// from a variable referencing a stored system or a local system
 
-`global.pulse.part_system.system_name.set_update(false).set_draw(false)`
+system_local_var.set_update(false).set_draw(false)
 
-or
+// or from the emitter itself
 
-`emitter.part_system.set_update(false).set_draw(false)`
- 
+emitter.part_system.set_update(false).set_draw(false)
+ ```
+
 ## Important Variables
 
 ### wake_on_emit
