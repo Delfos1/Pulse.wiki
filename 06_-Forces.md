@@ -1,44 +1,96 @@
 # Creating Forces and Applying them
 
-Forces are extra modifiers to your emitters direction. They can be radial, directional, infinite or exist within a limited range. They can also be local or global. 
-You can use and modify the same force for different emitters, as its just referenced inside the emitter. Do consider that any additional force will affect performance.
+Forces are area modifiers that alter one or several emitters. The direction of the particles is influenced **at birth** by the proximity to forces.  
+They need to be created before being assigned to one or several emitters:
 
-They are created by doing:
+```gml
+my_force = new pulse_force(10,-20,180,PULSE_FORCE.POINT,.5)
 
-`my_force = new pulse_force(10,-20,180,PULSE_FORCE.POINT,.5)`
+emitter.add_force(my_force)
+```
 
-`emitter.add_force(my_force)`
+By default all forces are local ( their position is relative to the emitter ) and infinite (there's no falloff to their influence).
 
-This will create a force at the relative position of +10 x and -50 y of the emitter, with particles changing their direction towards the center of the force (180 degrees) , but just influencing it by 50% (.5 weight).
+# Creator
 
-If, instead, you decided to use a DIRECTIONAL force, the direction argument would be the angle applied to the particle (as always, 0 deg being the right, 90 up, etc).
+`pulse_force(_x,_y,_direction,[_type],[_strength],[_weight],[_local])` **constructor**
 
-`my_force.type = PULSE_FORCE.DIRECTIONAL`
+| Argument      | Datatype      | Purpose       |
+| ------------- | ------------- |:-------------:|
+| _x            | Real          | X coordinate relative to the emitter or room space |
+| _y            | Real          | Y coordinate relative to the emitter or room space |
+| _direction    | Real          | Direction of the force, in degrees   |
+| _type         | Enum PULSE_FORCE       | The type of force. Can be either PULSE_FORCE.DIRECTION or PULSE_FORCE.POINT. Direction will apply the same direction modifier throughout the force's area, Point will apply the transversal from the center of the force, using the direction as a modifier of that transversal  |
+| _strength  | Real          | Strength of the force, in pixels. Default: 1 |
+| _weight| Real          |  Amount that this force will influence the particle, from 0 to 1. Default: 1 |
+| _local | Bool          | Whether the force is placed in relation to the emitter (true) or in room space (false)   |
 
-By default, all forces are infinite and local, which means their position is relative to the emitter, and they influence all particles equally, regardless their position.
+## Member Variables
 
-# Range : Infinite or Limited
+| Variable name      | Datatype      | Purpose       |
+| ------------- | ------------- |:-------------:|
+| x |  Real | X coordinate relative to the emitter or room space |
+| y |  Real | Y coordinate relative to the emitter or room space |
+| type |  Enum PULSE_FORCE | The type of force. Can be either PULSE_FORCE.DIRECTION or PULSE_FORCE.POINT. Direction will apply the same direction modifier throughout the force's area, Point will apply the transversal from the center of the force, using the direction as a modifier of that transversal  |
+| range |  Enum PULSE_FORCE.RANGE | The range of the Force. Can be RADIAL ( influences within a radius), DIRECTIONAL (influences within a square) or INFINITE. |
+| direction |  Real | Direction of the force, in degrees |
+| strength |  Real | Strength of the force, in pixels|
+| weight |  Real | Amount that this force will influence the particle, from 0 to 1.|
+| vec |  Array | Vector directions used for calculation. |
+| local |  Bool| Whether the force is placed in relation to the emitter (true) or in room space (false) |
+| north | Real  | The limit of the force towards the 'top'. -1 equals infinite |
+| south | Real  | The limit of the force towards the 'bottom'. -1 equals infinite  |
+| east  | Real  | The limit of the force towards the 'left'. -1 equals infinite  |
+| west | Real  | The limit of the force towards the 'right'. -1 equals infinite  |
+| radius | Real  | Radius of the force, in pixels |
 
-If instead you want to restrict the influence of the force, you can apply a range to them. A range can be radial or directional. 
+# Function List
 
-`set_range_radial(radius)`
+### .set_range_directional
+`.set_range_directional([_north],[_south],[_east],[_west])`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:-------------:|
+| _north | Real  | The limit of the force towards the 'top'. Default: -1 (infinite) |
+| _south | Real  | The limit of the force towards the 'bottom'. Default: -1 (infinite) |
+| _east  | Real  | The limit of the force towards the 'left'. Default: -1 (infinite) |
+| _west | Real  | The limit of the force towards the 'right'. Default: -1 (infinite) |
 
-A radial range is pretty self-explanatory, any particle within the range will be influenced by the force. Any time you apply a range to a force, the weight (or influence) of that force changes linearly from the edge to the center of the force, being 0 at the edge and whichever weight you've set at the center. 
+Sets the range of the force to directional.
 
-`set_range_directional(north,south,east,west)`
+### .set_range_radial
+`.set_range_radial(_radius)`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:-------------:|
+| _radius | Real  | Radius of the force, in pixels |
 
-Directional ranges allow you to set a "box" where the force will be active. Setting any of the bounds to -1 will make that bound be infinite, while other numbers will be relative to the center of the force.
-Note that the direction of the force and the range are unrelated, and you can have a point type of force within a directional range.
 
-# Local or Global
+Sets the range of the force to radial.
 
-The difference within local or global comes down to whether the x and y provided is relative to the emission point or if it is a room coordinate.
-You set it by:
+### .set_range_infinite
+`.set_range_infinite()`
 
-`my_force.local = true`
+Sets the range of the force to infinite. Infinite ranges don't have any falloff in their influence.
 
-# Removing a force from an emitter
+### .set_direction
+`.set_direction(_direction)`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:-------------:|
+| _direction | Real  | Direction of the force in degrees |
 
-To remove a force you simply do
+Sets the direction of a force.
 
-`emitter.remove_local_force(my_force)`
+### .set_strength
+`.set_strength(_strength)`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:-------------:|
+| _strength| Real  | Strength of the force in pixels |
+
+Sets the strength of a force.
+
+### .set_type
+`.set_type(_type)`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:-------------:|
+| _type  | Enum PULSE_FORCE | The type of force. Can be either PULSE_FORCE.DIRECTION or PULSE_FORCE.POINT. Direction will apply the same direction modifier throughout the force's area, Point will apply the transversal from the center of the force, using the direction as a modifier of that transversal  |
+
+Sets the type of a force.
