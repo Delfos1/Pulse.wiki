@@ -8,9 +8,9 @@
 | [__part_type] | String or Pulse Particle Struct          |  A Pulse Particle, or the name as a string if the particle has been stored. By default it creates a new particle with the default name. |
 | [anim_curve ]    | Asset.AnimationCurve          | An animation curve that contains one or all of the following channels: "v_coord" , "u_coord" , "speed", "life" , "orient", "size_x", "size_y" and "frame" . Providing this argument will make the property's distribution set to the animation curve. |
 
-# Member Variables
+## Member Variables
 
-| Argument      | Datatype      | Purpose       |
+| Variable name      | Datatype      | Purpose       |
 | ------------- | ------------- |:-------------:|
 | name          | Path asset or Polyline array  | PathPlus that the instance will be following|
 | part_system   |  Pulse System Struct          | A reference to the System |
@@ -57,7 +57,7 @@
 ## Components
 
 ### .set_particle_type
-`.set_particle_type.(_particle)`
+`.set_particle_type(_particle)`
 | Argument      | Datatype      | Description      |
 | ------------- | ------------- |:-------------:|
 | _particle | Pulse Particle  | The Pulse Particle to use with the emitter |
