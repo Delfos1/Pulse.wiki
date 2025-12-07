@@ -184,13 +184,17 @@ A convenience function made for elliptical emitters, although it will work on an
 The direction range determines the direction relative to the normal that the particles will take. This means that 0 is a degree equivalent to the normal at the spawn point (away from the origin), 90 is transversal and 180 is along the normal towards the origin, etc.
 The min/max range is random.
 
+![Emitter with a direction of 180 (inwards)](https://imgur.com/8UWet6E)
+![Emitter with a direction of 0 (Following the normal)](https://imgur.com/UEpXDbt)
+![Emitter with a direction of 90 (Following the transversal)](https://imgur.com/49BYTCL)
+
 ### .set_focal_point
 `.set_focal_point(_x,_y)`
 
 | Argument      | Datatype      | Description      |
 | ------------- | ------------- |:-------------:|
 | _x     | Real  | X coordinate relative to the emitter's position |
-| _y     | Real  | Y coordinate relative to the emitter's position |
+| _y     | Real  | Y coordinate relative to the emitter's positi[text](url)on |
 
 Setting the focal point to anything but `0,0` will activate the property, which changes the normal/transversals of the emitter to the focal point's coordinate. In an ellipse this can look just as the "center" of the emitter moving around. In a Path or Line emitter it will completely change the direction of the particles.
 
