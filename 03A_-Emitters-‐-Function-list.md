@@ -85,6 +85,8 @@ In Pulse "form" is used to reference the area where the emitter spawns particles
 
 Sets a path as the form of the emitter. The transversal of a path will go along the curve, from point 0 towards the last point. The normal will point 90 degrees from the transversal ( if point 0 is to the left and point 1 to the right, the normal will go "up").
 
+![GIF](https://i.imgur.com/1MdMOXQ.gif)
+
 ### .form_line
 `.form_line(x_point_b,y_point_b)`
 | Argument      | Datatype      | Description      |
@@ -92,12 +94,60 @@ Sets a path as the form of the emitter. The transversal of a path will go along 
 | x_point_b| Real  | X coordinate of the Point B of the line, RELATIVE to the position of the emitter |
 | y_point_b| Real  | Y coordinate of the Point B of the line, RELATIVE to the position of the emitter |
 
+![GIF](https://i.imgur.com/WIkwp55.gif)
+
 Sets the form of the emitter as a line. Point A is the emitter's position. Point B is determined in the arguments, and it is a coordinate RELATIVE to the position of the emitter
 
 ### .form_ellipse
 `.form_ellipse()`
 
 Sets the form of the emitter as an ellipse. It is the default shape of an emitter
+
+### .set_radius
+`.set_radius(_radius_internal,_radius_external,[_edge_internal],[_edge_external])`
+
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:-------------:|
+| _radius_internal| Real  | The internal radius defines an area in which particles won't spawn, measured in pixels from the origin. An exception for this is in the case of a Path emitter, in which a negative internal radius will extend the emitter's area to the other side of the path. |
+| _radius_external| Real  | The external radius defines the area in which particles will spawn. Measured in pixels from the origin |
+| [_edge_internal] | Real  | The internal edge represents the internal boundary of the emitter, where particles will be limited to if desired. By default it is equal to the internal radius. |
+| [_edge_external]     | Real  | The external edge represents the external boundary of the emitter, where particles will be limited to if desired. By default it is equal to the external radius. |
+
+The radius defines the area in which particles are created, while the edge defines the area where the particles may be forced to stop or die.
+In a path or a line, a negative internal edge will extend the area where particles are created to the other side of the line.
+The radii don't act as masks, the extension between the external radius and the internal one is considered to be the whole extension of the emitter.
+
+| Illustration | Description|
+| ------------- |:-------------:|
+|![GIF](https://i.imgur.com/iiyaBvn.gif)| An elliptical emitter with an internal radius bigger than 0 and the internal edge at 0. Notice the "feathering" effect |
+|![GIF](https://i.imgur.com/Wvn3p3n.gif)| An elliptical emitter with an internal edge equal to the internal radius and a speed boundary. Notice the hard edge.|
+|![GIF](https://i.imgur.com/6Xh6Tfg.gif)| An elliptical emitter with an external edge larger than its external radius. |
+
+### .set_boundaries
+`.set_boundaries(_mode)`
+
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:-------------:|
+| _mode| Real (enum)  | The mode used to cull or modify the particles that go beyond the boundary edge of the emitter. Must be one of the following: 	PULSE_BOUNDARY.NONE	(40),	SPEED(41), LIFE(42), FOCAL_SPEED(43), FOCAL_LIFE(44) |
+
+There are essentially two modes to alter particles so they conform to the boundaries of the emitter:
+1. Life : Will alter the life of the particle so it dies at the boundary.
+2. Speed : Will change the speed of the particle so it dies at the boundary. It won't change the acceleration of the particle, as that is a Live property.
+
+Having acceleration, direction change or gravity will make the boundary less effective. The `FOCAL` variants only work when the particle is travelling **towards** the [Focal Point](https://github.com/Delfos1/Pulse/wiki/03A_-Emitters-%E2%80%90-Function-list#set_focal_point), to stop them there.
+
+| Boundary Life | Boundary Speed | Description|
+| ------------- | ------------- |:-------------:|
+|![GIF](https://i.imgur.com/wghPaZ5.gif)|![GIF](https://i.imgur.com/2omWUc6.gif)| Notice that in Boundary Life the speed is constant but the particles are shorter lived as the approach the boundary, while in the other one the particles slow down but last the same amount of time |
+
+
+### .set_scale
+`.set_scale([_scalex],[_scaley])`
+
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:-------------:|
+| [_scalex]| Real  | A number from 0 to 1. Defines the start of the mask along the V axis |
+| [_scaley]| Real  | A number from 0 to 1. Defines the end of the mask along the V axis |
 
 ### .set_stencil
 `set_stencil.(__ac_curve,__ac_channel,_mode=PULSE_STENCIL.EXTERNAL,[_to_channel]=false)`
@@ -108,6 +158,11 @@ Sets the form of the emitter as an ellipse. It is the default shape of an emitte
 | [_mode] | Real (enum)  | The mode in which the curves will tween. It must be an enum of PULSE_STENCIL: INTERNAL, EXTERNAL, A_TO_B	, or NONE	. DEFAULT : A_TO_B . DEFAULT: PULSE_STENCIL.EXTERNAL |
 | [_to_channel] | Bool  | There are two channels, A (false) or B (true). DEFAULT: False |
 
+| Illustration | Description|
+| ------------- |:-------------:|
+|![GIF](https://i.imgur.com/mF18Xda.gif)| Stencil Exterior in the shape of a triangle |
+|![GIF](https://i.imgur.com/wDokjlm.gif)| Stencil A to B, a square on the outside and a triangle on the inside |
+
 ### .set_stencil_tween
 `.set_stencil_tween(_tween)`
 | Argument      | Datatype      | Description      |
@@ -115,6 +170,10 @@ Sets the form of the emitter as an ellipse. It is the default shape of an emitte
 | _tween| Real  | A number from 0 to 1. Any lower or higher values will be automatically wrapped around |
 
 Sets the tween to be applied between Stencils A and B
+
+| Illustration | Description|
+| ------------- |:-------------:|
+|![GIF](https://i.imgur.com/6mxC8UR.gif)| Stencil Exterior Tweening from a Square to a Triangle|
 	
 ### .set_stencil_offset
 `.set_stencil_offset(_offset)`
@@ -152,25 +211,6 @@ Sets the mask on the V axis. A mask defines a range in which particles can spawn
 | _spread_angle | Real  | Defines the spread of the U mask in an elliptical emitter, in degrees. |
 
 A convenience function made for elliptical emitters, although it will work on any mask in the U axis. It takes a degree `direction` and a total spread angle and calculates where the start and end of the mask is automatically.
-
-### .set_radius
-`.set_radius(_radius_internal,_radius_external,[_edge_internal],[_edge_external])`
-
-| Argument      | Datatype      | Description      |
-| ------------- | ------------- |:-------------:|
-| _radius_internal| Real  | The internal radius defines an area in which particles won't spawn, measured in pixels from the origin. An exception for this is in the case of a Path emitter, in which a negative internal radius will extend the emitter's area to the other side of the path. |
-| _radius_external| Real  | The external radius defines the area in which particles will spawn. Measured in pixels from the origin |
-| [_edge_internal] | Real  | The internal edge represents the internal boundary of the emitter, where particles will be limited to if desired. By default it is equal to the internal radius. |
-| [_edge_external]     | Real  | The external edge represents the external boundary of the emitter, where particles will be limited to if desired. By default it is equal to the external radius. |
-
-### .set_scale
-`.set_scale([_scalex],[_scaley])`
-
-| Argument      | Datatype      | Description      |
-| ------------- | ------------- |:-------------:|
-| [_scalex]| Real  | A number from 0 to 1. Defines the start of the mask along the V axis |
-| [_scaley]| Real  | A number from 0 to 1. Defines the end of the mask along the V axis |
-
 ## Direction alteration
 
 ### .set_direction_range	
@@ -206,19 +246,6 @@ Setting the focal point to anything but `0,0` will activate the property, which 
 |![GIF](https://i.imgur.com/WU2FW2u.gif)| Focal point at Y-150 with direction 90 |
 |![GIF](https://i.imgur.com/N9qJ182.gif)| Focal point at Y-200 with direction 180 and Boundary set to Focal Life|
 
-
-### .set_boundaries
-`.set_boundaries(_mode)`
-
-| Argument      | Datatype      | Description      |
-| ------------- | ------------- |:-------------:|
-| _mode| Real (enum)  | The mode used to cull or modify the particles that go beyond the boundary edge of the emitter. Must be one of the following: 	PULSE_BOUNDARY.NONE	(40),	SPEED(41), LIFE(42), FOCAL_SPEED(43), FOCAL_LIFE(44) |
-
-There are essentially two modes to alter particles so they conform to the boundaries of the emitter:
-1. Life : Will alter the life of the particle so it dies at the boundary.
-2. Speed : Will change the speed of the particle so it dies at the boundary. It won't change the acceleration of the particle, as that is a Live property.
-
-Having acceleration, direction change or gravity will make the boundary less effective. The `FOCAL` variants only work when the particle is travelling **towards** the Focal point, to stop them there.
 
 ## Distributions
 
