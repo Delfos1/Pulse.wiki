@@ -13,39 +13,34 @@ system_local_var.set_update(false).set_draw(false)
 emitter.part_system.set_update(false).set_draw(false)
  ```
 
-## Important Variables
 
-### wake_on_emit
-> boolean
-
-Whether or not to wake up the system when its called by an emitter.
-
-### sleep_when_empty
-> boolean
-
-Whether or not to sleep a system automatically when its empty. Only works if a threshold has been set.
-
-### threshold
-> integer
-
-Automatically cap the amount of particles on the system to the given amount.
-
-***
-## Property Setters
+# Property Setters
 
 ### set_depth
-> (_depth)
+`.set_depth([_depth])`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:-------------:|
+| _depth        | Real   | Depth of the System |
 
+ Sets the draw depth of the system.
 Equivalent to GM's [part_system_depth](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Drawing/Particles/Particle_Systems/part_system_depth.htm) .
 
 ### set_update
-> (_bool)
+`.set_update(_auto)`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:-------------:|
+| _auto| Bool | Whether the system updates with every step automatically (true) or not (false) |
 
+Sets whether the system is updating automatically every step or not. By default this is true.
 Equivalent to GM's [part_system_automatic_update](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Drawing/Particles/Particle_Systems/part_system_automatic_update.htm)
 
 ### set_draw
-> (_bool)
+`.set_draw(_auto)`
+| Argument      | Datatype      | Description      |
+| ------------- | ------------- |:-------------:|
+| _auto| Bool | Whether the system draws with every step automatically (true) or not (false) |
 
+Sets whether the system is drawing automatically every step or not. By default this is true.
 Equivalent to GM's [part_system_automatic_draw](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Drawing/Particles/Particle_Systems/part_system_automatic_draw.htm)
 
 ### set_layer
