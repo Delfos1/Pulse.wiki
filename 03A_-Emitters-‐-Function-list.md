@@ -173,7 +173,7 @@ Sets the tween to be applied between Stencils A and B
 
 | Illustration | Description|
 | ------------- |:-------------:|
-|![GIF](https://i.imgur.com/6mxC8UR.gif)| Stencil Exterior Tweening from a Square to a Triangle|
+|![GIF](https://i.imgur.com/nDj6ZZm.gif)| Stencil Exterior Tweening from a Square to a Triangle|
 	
 ### .set_stencil_offset
 `.set_stencil_offset(_offset)`
