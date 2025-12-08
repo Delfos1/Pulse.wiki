@@ -12,7 +12,7 @@
 
 | Variable name      | Datatype      | Purpose       |
 | ------------- | ------------- |:-------------:|
-| name          | Path asset or Polyline array  | PathPlus that the instance will be following|
+| name          | String                        | Name of the emitter. Necessary only if the emitter is stored.|
 | part_system   |  Pulse System Struct          | A reference to the System |
 | part_type     |   Pulse Particle Struct       | A reference to the Particle |
 | stencil_mode  |  Real (Enum)                  |  The stencil can be set to different modes : PULSE_STENCIL.INTERNAL (10) .EXTERNAL (11) .A_TO_B (12) .NONE (13)  |
