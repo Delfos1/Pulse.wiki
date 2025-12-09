@@ -64,6 +64,8 @@
 
 Changes the Particle of the emitter.
 
+***
+
 ### .set_system
 `.set_system.(_system)`
 | Argument      | Datatype      | Description      |
@@ -71,6 +73,8 @@ Changes the Particle of the emitter.
 | _system | Pulse System  | The Pulse System to use with the emitter |
 
 Changes the System of the emitter.
+
+***
 
 ## Form
 
@@ -87,6 +91,8 @@ Sets a path as the form of the emitter. The transversal of a path will go along 
 
 ![GIF](https://i.imgur.com/1MdMOXQ.gif)
 
+***
+
 ### .form_line
 `.form_line(x_point_b,y_point_b)`
 | Argument      | Datatype      | Description      |
@@ -98,10 +104,14 @@ Sets a path as the form of the emitter. The transversal of a path will go along 
 
 Sets the form of the emitter as a line. Point A is the emitter's position. Point B is determined in the arguments, and it is a coordinate RELATIVE to the position of the emitter
 
+***
+
 ### .form_ellipse
 `.form_ellipse()`
 
 Sets the form of the emitter as an ellipse. It is the default shape of an emitter
+
+***
 
 ### .set_radius
 `.set_radius(_radius_internal,_radius_external,[_edge_internal],[_edge_external])`
@@ -123,6 +133,8 @@ The radii don't act as masks, the extension between the external radius and the 
 |![GIF](https://i.imgur.com/Wvn3p3n.gif)| An elliptical emitter with an internal edge equal to the internal radius and a speed boundary. Notice the hard edge.|
 |![GIF](https://i.imgur.com/6Xh6Tfg.gif)| An elliptical emitter with an external edge larger than its external radius. |
 
+***
+
 ### .set_boundaries
 `.set_boundaries(_mode)`
 
@@ -140,6 +152,7 @@ Having acceleration, direction change or gravity will make the boundary less eff
 | ------------- | ------------- |:-------------:|
 |![GIF](https://i.imgur.com/wghPaZ5.gif)|![GIF](https://i.imgur.com/2omWUc6.gif)| Notice that in Boundary Life the speed is constant but the particles are shorter lived as the approach the boundary, while in the other one the particles slow down but last the same amount of time |
 
+***
 
 ### .set_scale
 `.set_scale([_scalex],[_scaley])`
@@ -148,6 +161,8 @@ Having acceleration, direction change or gravity will make the boundary less eff
 | ------------- | ------------- |:-------------:|
 | [_scalex]| Real  | A number from 0 to 1. Defines the start of the mask along the V axis |
 | [_scaley]| Real  | A number from 0 to 1. Defines the end of the mask along the V axis |
+
+***
 
 ### .set_stencil
 `set_stencil.(__ac_curve,__ac_channel,_mode=PULSE_STENCIL.EXTERNAL,[_to_channel]=false)`
@@ -163,6 +178,8 @@ Having acceleration, direction change or gravity will make the boundary less eff
 |![GIF](https://i.imgur.com/mF18Xda.gif)| Stencil Exterior in the shape of a triangle |
 |![GIF](https://i.imgur.com/wDokjlm.gif)| Stencil A to B, a square on the outside and a triangle on the inside |
 
+***
+
 ### .set_stencil_tween
 `.set_stencil_tween(_tween)`
 | Argument      | Datatype      | Description      |
@@ -174,6 +191,8 @@ Sets the tween to be applied between Stencils A and B
 | Illustration | Description|
 | ------------- |:-------------:|
 |![GIF](https://i.imgur.com/nDj6ZZm.gif)| Stencil Exterior Tweening from a Square to a Triangle|
+
+***
 	
 ### .set_stencil_offset
 `.set_stencil_offset(_offset)`
