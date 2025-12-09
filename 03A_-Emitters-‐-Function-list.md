@@ -212,6 +212,8 @@ Sets the offset of the stencils along the U axis.
 
 Sets the mask on the U axis. A mask defines a range in which particles can spawn.
 
+***
+
 ### .set_v_mask
 `.set_v_mask(_mask_start,_mask_end)`
 
@@ -222,6 +224,8 @@ Sets the mask on the U axis. A mask defines a range in which particles can spawn
 
 Sets the mask on the V axis. A mask defines a range in which particles can spawn.
 
+***
+
 ### .set_mask_spread
 `.set_mask_spread(_direction, _spread_angle)`
 | Argument      | Datatype      | Description      |
@@ -231,6 +235,8 @@ Sets the mask on the V axis. A mask defines a range in which particles can spawn
 
 A convenience function made for elliptical emitters, although it will work on any mask in the U axis. It takes a degree `direction` and a total spread angle and calculates where the start and end of the mask is automatically.
 ## Direction alteration
+
+***
 
 ### .set_direction_range	
 `.set_direction_range(_direction_min,[_direction_max])`
@@ -249,6 +255,8 @@ The min/max range is random.
 |![GIF](https://i.imgur.com/49BYTCL.gif)| Emitter with a direction of 90 (Following the transversal) |
 |![GIF](https://i.imgur.com/8UWet6E.gif)| Emitter with a direction of 180 (inwards) |
 
+***
+
 ### .set_focal_point
 `.set_focal_point(_x,_y)`
 
@@ -265,12 +273,16 @@ Setting the focal point to anything but `0,0` will activate the property, which 
 |![GIF](https://i.imgur.com/WU2FW2u.gif)| Focal point at Y-150 with direction 90 |
 |![GIF](https://i.imgur.com/N9qJ182.gif)| Focal point at Y-200 with direction 180 and Boundary set to Focal Life|
 
+***
+
 
 ## Distributions
 
 All of the distributions are taken as a range between their min and max values and the min and max values of the property they are altering. This relation is linear, unless an animation curve is supplied.
 An animation curve can be supplied without a link, in which case it will modulate the randomness.
 The weight acts as a percentage for the input distribution. It can be set to negative to invert the relationship between the distribution and the property. It can also be an array [0,0,0,0] for Displacement and Color Maps, one weight for each color channel [r,g,b,a].
+
+***
 
 ### .set_distribution_u
 `.set_distribution_u([_mode],[_input])`
@@ -281,6 +293,8 @@ The weight acts as a percentage for the input distribution. It can be set to neg
 
 Sets the type of distribution for the U coordinate of the particles. 
 
+***
+
 ### .set_distribution_u_offset
 `.set_distribution_u_offset(_offset)`
 | Argument      | Datatype      | Description      |
@@ -288,6 +302,8 @@ Sets the type of distribution for the U coordinate of the particles.
 |_offset | Real | Number between 0 and 1, sets the offset for the Even Distribution on the U axis.|
 
 Changes the offset of the U distribution, if it is set to Even.
+
+***
 
 ### .set_distribution_v
 `.set_distribution_v([_mode],[_input])`
@@ -298,6 +314,8 @@ Changes the offset of the U distribution, if it is set to Even.
 
 Sets the type of distribution for the V coordinate of the particles. 
 
+***
+
 ### .set_distribution_v_offset
 `.set_distribution_v_offset(_offset)`
 | Argument      | Datatype      | Description      |
@@ -305,6 +323,8 @@ Sets the type of distribution for the V coordinate of the particles.
 |_offset | Real | Number between 0 and 1, sets the offset for the Even Distribution on the V axis.|
 
 Changes the offset of the V distribution, if it is set to Even.
+
+***
 
 ### .set_distribution_speed
 `.set_distribution_speed([_curve],[_link_to],[_weight])`
@@ -316,6 +336,8 @@ Changes the offset of the V distribution, if it is set to Even.
 
 Sets the type of distribution for the speed of the particles. 
 
+***
+
 ### .set_distribution_life
 `.set_distribution_life([_curve],[_link_to],[_weight])`
 | Argument      | Datatype      | Description      |
@@ -325,6 +347,8 @@ Sets the type of distribution for the speed of the particles.
 | [_weight]| Real or Array | Defines the intensity of the distribution set. For Displacement Maps, it allows to set different weights for different colors, with an array size 4. |
 
 Sets the type of distribution for the life of the particles. 
+
+***
 
 ### .set_distribution_orientation
 `.set_distribution_orientation([_curve],[_link_to],[_weight])`
@@ -336,6 +360,8 @@ Sets the type of distribution for the life of the particles.
 
 Sets the type of distribution for the orientation of the particles. 
 
+***
+
 ### .set_distribution_size
 `.set_distribution_size([_curve],[_link_to],[_weight])`
 | Argument      | Datatype      | Description      |
@@ -346,6 +372,8 @@ Sets the type of distribution for the orientation of the particles.
 
 Sets the type of distribution for the size of the particles. 
 
+***
+
 ### .set_distribution_frame
 `.set_distribution_frame([_curve],[_link_to],[_weight])`
 | Argument      | Datatype      | Description      |
@@ -355,6 +383,8 @@ Sets the type of distribution for the size of the particles.
 | [_weight]| Real or Array | Defines the intensity of the distribution set. For Displacement Maps, it allows to set different weights for different colors, with an array size 4. |
 
 Sets the type of distribution for the frame of the particles' sprite. Min and Max are the current sprite's first and last frames.
+
+***
 
 ### .set_distribution_color_mix
 `.set_distribution_color_mix( _color_A, _color_B,_curve,[_link_to],[_weight],[_color_mode])`
@@ -369,6 +399,8 @@ Sets the type of distribution for the frame of the particles' sprite. Min and Ma
 
 Overrides the coloring for the particles using two colors and linking them to another property. The modes that can be used are RGB, HSV or Color Map. RGB will interpolate the color channels, HSV will interpolate the Hue, Saturation and Value of the colors provided. `COLOR_MAP` will read color information from a previously loaded Color Map and lerp that with Color A, depending on the weight (A == 0, Color Map == 1). `COLOR_MAP` will also alter the size of the particle depending on the alpha from the Color Map and the weight ( size unchanged == 0, Color Map Alpha == 1)
 
+***
+
 ## Displacement Maps
 
 ### .set_diplacement_map
@@ -379,6 +411,8 @@ Overrides the coloring for the particles using two colors and linking them to an
 
 Sets a sprite to be used as a displacement map.
 
+***
+
 ### .set_color_map
 `.set_color_map(_map)`
 | Argument      | Datatype      | Description      |
@@ -386,6 +420,8 @@ Sets a sprite to be used as a displacement map.
 | _map          | Sprite Buffer | Buffered sprite created using buffer_from_sprite() or buffer_from_surface() or Dragonite's Macaw  |
 
 Sets a sprite to be used as a color map.
+
+***
 
 ## Forces
 
@@ -397,6 +433,8 @@ Sets a sprite to be used as a color map.
 
 Adds a force to the current emitter. Force must be a Pulse Force
 
+***
+
 ### .remove_force
 `.remove_force(_force)`
 | Argument      | Datatype      | Description      |
@@ -404,6 +442,8 @@ Adds a force to the current emitter. Force must be a Pulse Force
 | _force| Pulse Force | A local or global Pulse Force  |
 
 Removes a force already applied to the current emitter. Force must be a Pulse Force
+
+***
 
 ## Collisions
 
@@ -415,6 +455,8 @@ Removes a force already applied to the current emitter. Force must be a Pulse Fo
 
 Adds a collision element to be checked by the collision function.
 
+***
+
 ### .remove_collisions
 `.remove_collisions(_object)`
 | Argument      | Datatype      | Description      |
@@ -422,6 +464,8 @@ Adds a collision element to be checked by the collision function.
 | _object       | IDs           | Can be an object, instance, tile or any valid ID that can be used in GM's collision functions  |
 
 Removes a collision element that was added previously
+
+***
 
 ### .check_collisions
 `.check_collisions(x,y,_collision_obj=collisions, _occlude = true, _prec = false , _rays = 32 )`
@@ -435,6 +479,8 @@ Removes a collision element that was added previously
 | [_rays ]      | Real          | Amount of rays emitted to create a stencil collision. More rays make for a more precise emitter shape. . DEFAULT: 32 |
 
 Checks for collisions with the emitter and can generate a modified stencil which adapts to colliding objects. Returns an array that contains the IDs of all colliding instances .
+
+***
 
 # Others
 
