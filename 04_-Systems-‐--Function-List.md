@@ -113,6 +113,7 @@ Enables setting the particles to global space. By activating this, the particles
 https://manual.gamemaker.io/monthly/en/#t=GameMaker_Language%2FGML_Reference%2FDrawing%2FParticles%2FParticle_Systems%2Fpart_system_global_space.htm)
 
 ***
+
 ### set_super_sampling
 `.set_super_sampling(_active, _samples)`
 | Argument      | Datatype      | Description      |
@@ -147,6 +148,8 @@ Draws the system. Equivalent to GM's [part_system_drawit](https://manual.yoyogam
 
 Makes the system asleep, which means deleting the system index but keeping the properties and the references to the Pulse struct. This reduces performance costs if you have many systems simultaneously. By default the system will wake up when an emitter calls for it. If `wake_on_emit` is turned to `false`, the system will only wake up when explicitly called.
 
+***
+
 ### make_awake
 `.make_awake([_wake_on_emit])`
 | Argument      | Datatype      | Description      |
@@ -156,6 +159,8 @@ Makes the system asleep, which means deleting the system index but keeping the p
 Makes the system awake, which means creating a new index and setting the previously saved properties to it.
 If `wake_on_emit` is turned to `false`, the system will only wake up when explicitly called.
 
+***
+
 ### set_particle_limit
 `.set_particle_limit(max_amount,[_sleep_when_empty])`
 | Argument      | Datatype      | Description      |
@@ -164,6 +169,8 @@ If `wake_on_emit` is turned to `false`, the system will only wake up when explic
 | _sleep_when_empty| Bool | Whether to automatically sleep the system when the system is empty of particles (true) or not (false). DEFAULT: True |
 
 Limits the amount of particles sustainable by the system. This is achieved by an internal time source that will adjust the output of the emitters set to this system. Very low limits or very high outputs might provoke an "on/off" effect. The amount of time between checks can be changed in the config file under `__PULSE_DEFAULT_COUNT_TIMER`.
+
+***
 
 ### reset
 It resets ALL basic values to the Pulse stored values. You can change every system's properties by using the built-in GM particle system functions, but those values can't be read and won't be stored anywhere.
