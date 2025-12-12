@@ -31,6 +31,28 @@ A `particle` will contain the following variables:
 |     time_factor     |  Real  | The current time factor of the particle, useful for making slow-motion particles. |
 |     space_factor     |  Real  | The current space factor of the particle, useful for changing the size of an effect overall. |
 
+# Constructors
+
+### pulse_particle **constructor**
+```gml
+new pulse_particle([_name])
+``` 
+| Argument      | Datatype      | Purpose       |
+| ------------- | ------------- |:-------------:|
+| _name | String | Name of the particle. Will use default particle name if left empty     | 
+
+It creates a new GameMaker particle. This particle should be stored for the proper functioning of the library.
+
+### pulse_instance_particle **constructor**
+```gml
+new pulse_instance_particle(object,[_name])
+``` 
+| Argument      | Datatype      | Purpose       |
+| ------------- | ------------- |:-------------:|
+| object| Object | Object that will be created and passed data as a particle     | 
+| _name | String | Name of the particle. Will use default particle name if left empty     | 
+
+It creates a new Instance particle. This particle should be stored for the proper functioning of the library.
 
 # Function List
 
