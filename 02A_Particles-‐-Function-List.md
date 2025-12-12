@@ -81,6 +81,8 @@ Sets the size of the particle in relative terms ( `1` being the full size of the
 
 All of the arguments admit a size 2 array, which will then modify the x and y values of the size separately.
 
+***
+
 ### .set_scale
 `.set_scale([_scalex],[_scaley])`
 
@@ -92,6 +94,8 @@ All of the arguments admit a size 2 array, which will then modify the x and y va
 Equivalent to its GM counterpart. It changes the scale of the particles independently of their size.
 Leaving either of the arguments undefined will keep the property unchanged.
 
+***
+
 ### .set_life
 `.set_life(_min,_max)`
 
@@ -101,6 +105,8 @@ Leaving either of the arguments undefined will keep the property unchanged.
 | _max   | Real | Life range maximum. In steps.        | Launch |
 
 Equivalent to its GM counterpart. It changes the duration of the particle.
+
+***
 
 ### set_color
 `.set_color(_color1,[_color2],[_color3],[_mode])`
@@ -130,6 +136,8 @@ You can't mix the two types, and you can't provide colors.
 |__PULSE_COLOR_MODE.HSV  | will use either **three values or three arrays**, corresponding to the minimum and maximum values of the Hue,Saturation and Value components |
 |__PULSE_COLOR_MODE.MIX |will use two **colors**, which will be mixed at random for each particle.|
 
+***
+
 ### set_alpha
 `.set_life(alpha1,[allpha2],[alpha3])`
 
@@ -144,6 +152,8 @@ If provided a single argument, it will apply a single alpha for the particle ( p
 If provided with two arguments, it will apply a starting alpha and an alpha for the death of the particle ( part_type_alpha2() )
 If provided with three arguments, it will apply a starting alpha , a mid point alpha and an alpha for the death of the particle ( part_type_alpha3() )
 
+***
+
 ### .set_blend
 `.set_blend(_blend)`
 
@@ -152,6 +162,8 @@ If provided with three arguments, it will apply a starting alpha , a mid point a
 | _blend | Bool | Whether to set the blendmode of the particle to additive (true) or not (false)         | Live   |
 
 Equivalent to its GM counterpart, it changes the particles blend mode to additive.
+
+***
 
 ### set_speed
 `.set_speed(_min,_max,[_incr],[_wiggle])`
@@ -164,6 +176,8 @@ Equivalent to its GM counterpart, it changes the particles blend mode to additiv
 
 Equivalent to its GM counterpart, sets the range of possible starting speed for a particle.
 
+***
+
 ### set_shape
 `.set_shape(_shape)`
 | Argument      | Datatype      | Purpose       | Type       |
@@ -171,6 +185,8 @@ Equivalent to its GM counterpart, sets the range of possible starting speed for 
 | _shape | Constant.ParticleShape | The shape for the particle. Must be a constant of the kind `pt_shape_(...)`                            | Live |
 
 Equivalent to its GM counterpart, it changes the appearance of the particle to one of the constants provided in GameMaker. It overwrites `set_sprite`.
+
+***
 
 ### set_sprite
 `.set_sprite(_sprite,[_animate]=false,[_stretch]=false,[_random]=true,[_subimage]=0)`
@@ -184,6 +200,8 @@ Equivalent to its GM counterpart, it changes the appearance of the particle to o
 
 Equivalent to its GM counterpart, but also merging in `part_type_subimage()` . It overwrites `set_shape`.
 
+***
+
 ### set_orient
 `.set_orient(_min,_max,[_incr],[_wiggle])`
 | Argument      | Datatype      | Purpose       | Type       |
@@ -196,6 +214,8 @@ Equivalent to its GM counterpart, but also merging in `part_type_subimage()` . I
 
 Equivalent to its GM counterpart `part_type_orientation`.
 
+***
+
 ### set_gravity
 `.set_gravity(_amount,_direction)`
 | Argument      | Datatype      | Purpose       | Type       |
@@ -205,6 +225,8 @@ Equivalent to its GM counterpart `part_type_orientation`.
 
 It adds a constantly accelerating force in the direction given (for every step, the `_amount` value is added to the particle's speed).
 Interestingly, it can push a particle into negative speed , flipping its direction, something that can't be done with the speed from the particle.
+
+***
 
 ### set_direction
 `.set_direction(_min,_max,[_incr],[_wiggle])`
@@ -218,6 +240,8 @@ Interestingly, it can push a particle into negative speed , flipping its directi
 Equivalent to its GM counterpart, it sets a range of directions for a particle. In Pulse, this will often be handled by the emitter so this is not necessary.
 
 
+***
+
 ### set_step_particle
 `.set_step_particle(_number,_step)`
 | Argument      | Datatype      | Purpose       | Type       |
@@ -227,6 +251,8 @@ Equivalent to its GM counterpart, it sets a range of directions for a particle. 
 
 Equivalent to its GM counterpart, the particle will emit a set amount of particles every step. The particle provided can be an index of a GameMaker Particle Type or a Pulse Particle. It can't be an instance particle or a particle of a different kind.
 
+***
+
 ### set_death_particle
 `.set_death_particle(_number,_death)`
 | Argument      | Datatype      | Purpose       | Type       |
@@ -235,6 +261,8 @@ Equivalent to its GM counterpart, the particle will emit a set amount of particl
 | _death   | Particle index or Pulse Particle | The particle to be emitted.      | Live |
 
 Equivalent to its GM counterpart. It emits the selected particles at the end of the particle's life. The particle provided can be an index of a GameMaker Particle Type or a Pulse Particle. It can't be an instance particle or a particle of a different kind.
+
+***
 
 ### set_death_on_collision
 `.set_death_on_collision(_number,_death)`
@@ -261,6 +289,8 @@ Pulse saves an internal variable `time_factor` that allows the user to restore t
 If you wish to make the current values the new "normal" values, just set `time_factor=1`
 If you wish to deal with absolute instead of relative terms, refer to `scale_time_abs`.
 
+***
+
 ### scale_time_abs
 `.scale_time_abs(_factor)`
 | Argument      | Datatype      | Purpose       | Type       |
@@ -270,6 +300,8 @@ If you wish to deal with absolute instead of relative terms, refer to `scale_tim
 It changes _Life_, _Speed_, _Orientation_ and _Gravity_ in such way that the particle makes the same trajectory but at a different time factor (faster or slower),  in absolute terms.
 If you wish to make the current values the new "normal" values, just set `time_factor=1`
 If you wish to deal with relative instead of absolute terms, refer to `scale_time`.
+
+***
 
 ### scale_space
 `.scale_space(_factor,_shrink_particle)`
@@ -282,6 +314,7 @@ It changes _Speed_ and _Gravity_ in such way that the particle makes the same tr
 If you wish to make the current values the new "normal" values, just set `space_factor=1`
 If you wish to deal with absolute instead of relative terms, refer to `scale_space_abs`.
 
+***
 
 ### scale_space_abs
 `.scale_space_abs(_factor,_shrink_particle)`
@@ -293,6 +326,8 @@ If you wish to deal with absolute instead of relative terms, refer to `scale_spa
 It changes _Speed_ and _Gravity_ in such way that the particle makes the same trajectory but at a different scale (smaller or bigger),  in absolute terms.
 If you wish to make the current values the new "normal" values, just set `space_factor=1`
 If you wish to deal with absolute instead of relative terms, refer to `scale_space_abs`.
+
+***
 
 ### set_size_abs
 `.set_size_abs(_min,_max,[_incr]=0,[_wiggle]=0,[_mode]=0)`
@@ -306,6 +341,8 @@ If you wish to deal with absolute instead of relative terms, refer to `scale_spa
 
 Set the size in pixels instead of relative size like the native GM function. It takes as a reference a side of the sprite assigned or a fixed size of 64px for GM's shapes. It can use either the shortest side, the longest side, or an average of both.
 
+***
+
 ### set_final_speed
 `.set_final_speed(_final_speed,_mode=0,_steps=undefined)`
 | Argument      | Datatype      | Purpose       | Type       |
@@ -316,6 +353,8 @@ Set the size in pixels instead of relative size like the native GM function. It 
 
 Change a particle's acceleration by choosing the speed of the particle at the end of its life. This can be applied to either the slowest, shortest lived particles, to the fastest and longest lived or to an average of both. If the particle doesn't have a range of life or speed (the minimum and the maximum for both properties are the same) this is irrelevant.
 If a fixed amount of steps is defined this also overrides the life range.
+
+***
 
 ### set_final_size
 `.set_final_size(_final_size,_mode=0,_steps=undefined)`
@@ -329,6 +368,8 @@ Change a particle's size change per step by choosing the relative size of the pa
 If a fixed amount of steps is defined this also overrides the life range.
 An array can be supplied to have different final sizes in width and height.
 
+***
+
 ### set_revolutions_over_life
 `.set_revolutions_over_life(_revolutions,_cw,_mode=0,_steps=undefined)`
 | Argument      | Datatype      | Purpose       | Type       |
@@ -340,6 +381,8 @@ An array can be supplied to have different final sizes in width and height.
 
 Choose a particle's total amount of spins by changing its rate of change, measured in degrees. This changes the orientation of the particle.
 
+***
+
 ### set_arc_trajectory
 `.set_arc_trajectory(_final_size,_mode=0,_steps=undefined)`
 | Argument      | Datatype      | Purpose       | Type       |
@@ -350,6 +393,8 @@ Choose a particle's total amount of spins by changing its rate of change, measur
 
 Changes a particle's trajectory (direction) by changing its rate of change in degrees per step. An arc of 0 means no change, an arc of 1 means a complete circle. The arc can be negative to turn to the other side, or be more than 1 to make the particle perform smaller "orbits". This can be applied to either the smallest, shortest lived particles, to the biggest and longest lived or to an average of both. If the particle doesn't have a range of life or size(the minimum and the maximum for both properties are the same) this is irrelevant.
 If a fixed amount of steps is defined this also overrides the life range.
+
+***
 
 ### reset
 It resets ALL basic values to the stored values and updates the subparticle if there is one.
