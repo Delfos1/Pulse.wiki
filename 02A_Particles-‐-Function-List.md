@@ -7,6 +7,7 @@ A `particle` will contain the following variables:
 | Variable      | Datatype      | Purpose       |
 | ------------- | ------------- |:-------------:|
 |    name      | String   | Name of the particle used by Pulse to identify, fetch, clone, delete, etc. |
+|    type      | Real     | The type of Pulse Particle. Can be either GM Particle or Instance Particle. |
 |    index     |  GM Particle or Object ID  | Stores the index of the GM Particle or Object ID |
 |    size      |  Array  | An array containing the size of the particle for both axis. Structured as `[min x, min y, max x, max y, acc x, acc y, wiggle x wiggle y]` |
 |      scale    |  Array  | An array containing the scale of the particle for both axis. Structured as `[x,y]` |
@@ -53,6 +54,14 @@ new pulse_instance_particle(object,[_name])
 | _name | String | Name of the particle. Will use default particle name if left empty     | 
 
 It creates a new Instance particle. This particle should be stored for the proper functioning of the library.
+
+It has two additional variables:
+
+| Variable     | Datatype      | Purpose       |
+| ------------- | ------------- |:-------------:|
+| alpha_mode  | Bool | Whether or not the particle uses an animation curve to interpolate its alpha or uses lerp.     | 
+| alpha_curve | Animation Curve | The animation curve to use.     | 
+
 
 # Function List
 
