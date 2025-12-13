@@ -162,6 +162,10 @@ Having acceleration, direction change or gravity will make the boundary less eff
 | [_scalex]| Real  | A number from 0 to 1. Defines the start of the mask along the V axis |
 | [_scaley]| Real  | A number from 0 to 1. Defines the end of the mask along the V axis |
 
+| Illustration | Description|
+| ------------- |:-------------:|
+|![GIF](https://i.imgur.com/sW1fZnp.gif)| Emitter being scaled on different axis |
+
 ***
 
 ### .set_stencil
@@ -190,7 +194,7 @@ Sets the tween to be applied between Stencils A and B
 
 | Illustration | Description|
 | ------------- |:-------------:|
-|![GIF](https://i.imgur.com/nDj6ZZm.gif)| Stencil Exterior Tweening from a Square to a Triangle|
+|![GIF](https://i.imgur.com/ZmCjkd9.gif)| Stencil Exterior Tweening from a Square to a Triangle|
 
 ***
 	
@@ -202,6 +206,12 @@ Sets the tween to be applied between Stencils A and B
 
 Sets the offset of the stencils along the U axis.
 
+| Illustration | Description|
+| ------------- |:-------------:|
+|![GIF](https://i.imgur.com/YZIIjnU.gif)| Stencil being offset|
+
+***
+
 ### .set_u_mask
 `.set_u_mask(_mask_start,_mask_end)`
 
@@ -211,6 +221,11 @@ Sets the offset of the stencils along the U axis.
 | _mask_end     | Real  | A number from 0 to 1. Defines the end of the mask along the U axis |
 
 Sets the mask on the U axis. A mask defines a range in which particles can spawn.
+
+| Illustration | Description|
+| ------------- |:-------------:|
+|![GIF)](https://i.imgur.com/afS6KAK.gif)| U mask changing on an elliptical emitter|
+
 
 ***
 
@@ -223,6 +238,10 @@ Sets the mask on the U axis. A mask defines a range in which particles can spawn
 | _mask_end     | Real  | A number from 0 to 1. Defines the end of the mask along the V axis |
 
 Sets the mask on the V axis. A mask defines a range in which particles can spawn.
+
+| Illustration | Description|
+| ------------- |:-------------:|
+|![GIF)](https://i.imgur.com/eRd9uH9.gif)| V mask changing on an elliptical emitter|
 
 ***
 
@@ -272,6 +291,8 @@ Setting the focal point to anything but `0,0` will activate the property, which 
 |![GIF](https://i.imgur.com/K3gfqgj.gif)| Focal point at Y-150 with direction 0 |
 |![GIF](https://i.imgur.com/WU2FW2u.gif)| Focal point at Y-150 with direction 90 |
 |![GIF](https://i.imgur.com/N9qJ182.gif)| Focal point at Y-200 with direction 180 and Boundary set to Focal Life|
+|![GIF](https://i.imgur.com/4FtwYaM.gif)| Focal point changing on a path emitter|
+
 
 ***
 
