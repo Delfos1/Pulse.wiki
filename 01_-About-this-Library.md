@@ -8,16 +8,15 @@ More specifically though, the best use case for particles are situations where i
 
 Another thing to keep in mind is that GameMaker and Pulse's particles are NOT simulations. You can approximate certain effects, but you shouldn't try to simulate water filling a vessel with these particles.
 
-![Different particle effects](https://i.imgur.com/idPpHxO.gif)
+![Particles from a Path](https://i.imgur.com/wMjiaWT.gif)
 
 The main difference between GM's vanilla editor and Pulse is the emitters:
 While in GM they only determine the position a particle is created, in Pulse they also indicate direction, speed, color, and many other properties!
 This allows Pulse to make an "energy charge" effect (you know, when particles accelerate towards a center) with just a few lines of code and zero guesswork from part of the user.
 Pulse can also use sprites to determine particle's properties, and use Paths to emit particles!
 
-![Fire Effect](https://i.imgur.com/AzWEh2l.gif)
-
 ![Particles from a Path](https://i.imgur.com/Mtawmuh.gif)
+
 
 # How to Install
 
@@ -32,7 +31,7 @@ Dependencies:
 * FoxyOfJungle's [TurboGML](https://github.com/FoxyOfJungle/TurboGML)
 * [PathPlus](https://github.com/Delfos1/PathPlus)
 * [AnimCurve Functions](https://github.com/Delfos1/AnimCurves)
-* Pulse is fully compatible with Dragonite's [Macaw](https://dragonite.itch.io/macaw) output (the included function `buffer_from_sprite` is based on this
+* Pulse is fully compatible with Dragonite's [Macaw](https://dragonite.itch.io/macaw) output (the included function `buffer_from_sprite` is based on this)
 * Some functions such as "buffer_from_sprite" and "anim_curves" are my own. They are necessary for Pulse, but I think they are very handy in general, which is why they are not named with pulse at the start.
 
 # Alternatives to Pulse
