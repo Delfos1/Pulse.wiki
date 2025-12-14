@@ -76,6 +76,50 @@ Changes the System of the emitter.
 
 ***
 
+# Settings and Essential Methods
+
+### .set_default_amount
+`.set_default_amount(_amount_request)`
+
+| Argument      | Datatype      | Purpose       |
+| ------------- | ------------- |:-------------:|
+| _amount_request| Real |  The default amount of particles requested on each pulse.  | 
+
+Sets the default amount of particles requested on each pulse.
+
+***
+
+### .destroy
+`.destroy()`
+
+Destroys all contents of the emitter struct.
+
+***
+
+### .pulse
+`.pulse([_amount_request],[x],[y],[_cache])`
+
+| Argument      | Datatype      | Purpose       |
+| ------------- | ------------- |:-------------:|
+| _amount_request| Real |  The amount of particles requested on each pulse. By default it uses the `default_amount`  | 
+| x | Real |  X coordinate, relative to the system. Default : 0 | 
+| y | Real |  Y coordinate, relative to the system. Default : 0 | 
+| _cache | Bool |  Whether to emit the particles (false) or to save them to a cache array (true). Default : False | 
+
+Emits the particles in a single burst. The amount of particles may be pre-processed by the system if there is a [limit](https://github.com/Delfos1/Pulse/wiki/04_-Systems-%E2%80%90--Function-List#set_particle_limit) in place.
+
+***
+
+### .draw_debug
+`.draw_debug(x,y)`
+
+| Argument      | Datatype      | Purpose       |
+| ------------- | ------------- |:-------------:|
+| x | Real |  X coordinate, relative to the room. | 
+| y | Real |  Y coordinate, relative to the room. | 
+
+Draws a few useful indicators, such as the radii, the masks, and the direction rang.
+
 ## Form
 
 In Pulse "form" is used to reference the area where the emitter spawns particles. In the case of Pulse, differently from Gm's emitter shape, the form also affects the direction given to the particles.
@@ -500,9 +544,3 @@ Removes a collision element that was added previously
 | [_rays ]      | Real          | Amount of rays emitted to create a stencil collision. More rays make for a more precise emitter shape. . DEFAULT: 32 |
 
 Checks for collisions with the emitter and can generate a modified stencil which adapts to colliding objects. Returns an array that contains the IDs of all colliding instances .
-
-***
-
-# Others
-
-draw_debug(x,y)
