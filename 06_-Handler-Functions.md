@@ -242,7 +242,7 @@ Returns the stored component by name, or undefined if it doesn't exist.
 | _particle     | Pulse Particle | The particle you wish to export. |
 | file          | String         | The directory and file name to save the particle. If left undefined or the directory is not found, it will open a save dialogue. |
 
-Exports a particle as a .pulsep file.
+Exports a particle as a `.pulsep` file.
 
 ***
 
@@ -256,7 +256,7 @@ Exports a particle as a .pulsep file.
 | _system     | Pulse System | The system you wish to export. |
 | file          | String         | The directory and file name to save the system. If left undefined or the directory is not found, it will open a save dialogue. |
 
-Exports a system as a .pulses file.
+Exports a system as a `.pulses` file.
 
 ***
 
@@ -267,13 +267,30 @@ Exports a system as a .pulses file.
 
 | Argument      | Datatype       | Purpose       |
 | ------------- | -------------  |:-------------:|
-| _emitter      | Pulse System   | The system you wish to export. |
+| _emitter      | Pulse System   | The emitter you wish to export. |
 | [_export_particle]| Bool       | Whether to export the particle together with the emitter |
 | [_export_system]  | Bool       | Whether to export the system together with the emitter |
 | [_export_path]    | Bool       | Whether to export the path together with the emitter |
 | [file] |  String | The directory and file name to save the system. If left undefined or the directory is not found, it will open a save dialogue. |
 
-Exports an emitter as a .pulsee file. It has the option to also export the particle, system and path together with the emitter.
+Exports an emitter as a `.pulsee` file. It has the option to also export the particle, system and path together with the emitter.
+
+***
+
+### pulse_export_cache
+`pulse_export_cache(_cache,[_export_particle],[_export_system],[_export_path],[file])`
+
+> **Returns:** File path as a string.
+
+| Argument      | Datatype       | Purpose       |
+| ------------- | -------------  |:-------------:|
+| _cache        | Pulse Cache   | The cache you wish to export. |
+| [_export_particle]| Bool       | Whether to export the particle together with the cache|
+| [_export_system]  | Bool       | Whether to export the system together with the cache|
+| [_export_path]    | Bool       | Whether to export the path together with the cache|
+| [file] |  String | The directory and file name to save the system. If left undefined or the directory is not found, it will open a save dialogue. |
+
+Exports the cache as a `.pulsep` file. It has the option to also export the particle, system and path together with the cache.
 
 ***
 
@@ -302,25 +319,24 @@ Imports a particle saved as a .pulsep file in the safe directory and stores it. 
 | Argument      | Datatype       | Purpose       |
 | ------------- | -------------  |:-------------:|
 | _system_file| String         | The directory and file name of the saved system. |
-| _overwrite    | Bool | Whether to overwrite a particle of the same name if it already exists (true) or not (false). DEFAULT: False |
+| _overwrite    | Bool | Whether to overwrite a system of the same name if it already exists (true) or not (false). DEFAULT: False |
 
 
-Imports a system saved as a .pulses file in the safe directory and stores it. Returns a reference to the global storage.
+Imports a system saved as a `.pulses` file in the safe directory and stores it. Returns a reference to the global storage.
 
 ***
 
 ### pulse_import_emitter
-`pulse_import_emitter(_emitter, [file])`
+`pulse_import_emitter(_emitter_file)`
 
-> **Returns:** Reference to the stored system.
+> **Returns:** Reference to a new, not-stored emitter.
 
 | Argument      | Datatype       | Purpose       |
 | ------------- | -------------  |:-------------:|
 | _emitter_file| String         | The directory and file name of the saved emitter. |
-| _overwrite    | Bool | Whether to overwrite a particle of the same name if it already exists (true) or not (false). DEFAULT: False |
 
 
-Imports a system saved as a .pulses file in the safe directory and stores it. Returns a reference to the global storage.
+Imports an emitter saved as a `.pulsee` file in the safe directory. Unlike particles and systems, emitters are not stored by default. This is because its more likely that the user will want to create a local copy of an emitter, with the stored emitter as a template.
 
 ***
 ### pulse_import_cache
@@ -330,6 +346,6 @@ Imports a system saved as a .pulses file in the safe directory and stores it. Re
 
 | Argument      | Datatype       | Purpose       |
 | ------------- | -------------  |:-------------:|
-| _cache_file| String         | The directory and file name of the saved cache. |
+| _cache_file   | String         | The directory and file name of the saved cache. |
 
-Imports a cache saved as a .pulsec file in the safe directory and stores it. Returns a new cache.
+Imports a cache saved as a `.pulsec` file in the safe directory and stores it. Returns a new cache.
