@@ -38,6 +38,7 @@ Dependencies:
 * [AnimCurve Functions](https://github.com/Delfos1/AnimCurves)
 * Pulse is fully compatible with Dragonite's [Macaw](https://dragonite.itch.io/macaw) output (the included function `buffer_from_sprite` is based on this)
 * Some functions such as "buffer_from_sprite" and "anim_curves" are my own. They are necessary for Pulse, but I think they are very handy in general, which is why they are not named with pulse at the start.
+* [Lookout by Gleb Tsereteli](https://glebtsereteli.itch.io/lookout) (In Demo project only)
 
 # ⁂ Alternatives to Pulse
 
@@ -48,7 +49,7 @@ There are plenty of people doing particle stuff in the GameMaker community. Wort
 
 # ⁂ Thanks to
 
-FoxyOfJungle, Juju Adams, Red, Grisgram, DragoniteSpam, and everyone at the GameMaker Kitchen community.
+FoxyOfJungle, Juju Adams, Red, Grisgram, DragoniteSpam, Gleb Tsereteli, and everyone at the GameMaker Kitchen community.
 
 # ⁂ License
 
