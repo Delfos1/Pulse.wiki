@@ -5,7 +5,7 @@ Emitters in Pulse are different than what emitters are in native GM. In native G
 # The Basics
 ## How to create emitters
 
-Emitters are created via the `new` operator:
+Emitters are created via the `new` operator, providing the **Particle** and the **System**:
 
 ```gml
 emitter = new pulse_emitter("system_name","particle_name")
@@ -27,7 +27,7 @@ clone = pulse_clone_emitter("my_explosion");
 
 You can chain property setters just as you did with Particles, with fluent syntax:
 ```gml
-emitter.set_radius(0,50).set_u_mask(0.1,0.9)
+emitter.set_radius(0,50).set_u_mask(0.1,0.9).<etc..>
 ```
 
 ## How to delete emitters
@@ -52,4 +52,3 @@ That's the most important question, isn't it?
 
 This will create 100 particles, taking [x,y] as the central coordinate for whatever form the emitter has.
 
-Those are the basic concepts, in the next section I will explain Pulse emitters in more depth. If you want to understand why would you choose Pulse over vanilla GM, keep reading!
