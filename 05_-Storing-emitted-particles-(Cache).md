@@ -8,6 +8,8 @@ When generating particles for a cache, keep in mind the life of the particles, t
 
 Caches can also react to collisions, which can help break down the feeling of repeatedness. On the other hand, consider that when saving the generated particles, if there is a collision active, the particles will be saved as if they are colliding when emitted from a cache.
 
+When emitting particles, the cache will emit them in the order they were added. By default, the cache array will be shuffled when reaching the end, as to have a different effect every time. However if you would like to keep the cache in order (for example, if each pulse is intended as a single, crafted effect) this can be deactivated.
+
 # Constructor
 
 ### pulse_cache **constructor**
