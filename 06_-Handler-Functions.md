@@ -11,6 +11,8 @@ Handler functions are the functions used to search, fetch, import, export or del
 
 Convert particle assets made with the Particle Editor into Pulse Particles. The emitter configuration is not copied. Particles are named after the emitter they belong to and automatically stored.
 
+***
+
 ## Component Exists
 
 ### pulse_exists_particle
@@ -24,6 +26,8 @@ Convert particle assets made with the Particle Editor into Pulse Particles. The 
 
 Checks if a particle exists in the storage with the name provided as string or if its a Particle component.
 
+***
+
 ### pulse_exists_system
 `pulse_exists_system(_name )`
 
@@ -35,6 +39,8 @@ Checks if a particle exists in the storage with the name provided as string or i
 
 Checks if a system exists in the storage with the name provided as string or if its a System component.
 
+***
+
 ### pulse_exists_emitter
 `pulse_exists_emitter(_name )`
 
@@ -45,6 +51,8 @@ Checks if a system exists in the storage with the name provided as string or if 
 | _name | String or Struct | The string name or a variable containing a Emitter struct |
 
 Checks if a emitter exists in the storage with the name provided as string or if its a Emitter component.
+
+***
 
 ## Clone
 
@@ -60,6 +68,8 @@ Checks if a emitter exists in the storage with the name provided as string or if
 
 Duplicates a particle and stores it. Returns the new particle.
 
+***
+
 ### pulse_clone_system
 `pulse_clone_system(_system,[__new_name] )`
 
@@ -72,6 +82,8 @@ Duplicates a particle and stores it. Returns the new particle.
 
 Duplicates a system and stores it. Returns the new system.
 
+***
+
 ### pulse_clone_emitter
 `pulse_clone_emitter(_emitter)`
 
@@ -82,6 +94,8 @@ Duplicates a system and stores it. Returns the new system.
 | _emitter| Pulse Emitter or String | The emitter to be cloned or the name of the emitter. |
 
 Duplicates an emitter and returns it. It is not stored by default.
+
+***
 
 ## Destroy
 
@@ -96,6 +110,8 @@ Duplicates an emitter and returns it. It is not stored by default.
 
 Destroys a particle both from the GameMaker index as from Pulse's storage. Returns true if it was destroyed or false if not.
 
+***
+
 ### pulse_destroy_system
 `pulse_destroy_system(_name )`
 
@@ -106,6 +122,8 @@ Destroys a particle both from the GameMaker index as from Pulse's storage. Retur
 | _name | String or Struct | The string name or a variable containing a system struct |
 
 Destroys a system both from the GameMaker index as from Pulse's storage. Returns true if it was destroyed or false if not.
+
+***
 
 ### pulse_destroy_emitter
 `pulse_destroy_emitter(_name )`
@@ -118,10 +136,14 @@ Destroys a system both from the GameMaker index as from Pulse's storage. Returns
 
 Destroys an emitter both from the GameMaker index as from Pulse's storage. Returns true if it was destroyed or false if not.
 
+***
+
 ### pulse_destroy_all
 `pulse_destroy_all()`
 
  Destroys all stored particle types, particle systems, and emitters.
+
+***
 
 ## Store/Fetch
 
@@ -137,6 +159,8 @@ Destroys an emitter both from the GameMaker index as from Pulse's storage. Retur
 
 Stores a Pulse Particle in the global struct. Doing this is the recommended workflow for Pulse, and its necessary for importing cache.
 
+***
+
 ### pulse_fetch_particle
 `pulse_fetch_particle(_particle,[_override] )`
 
@@ -147,6 +171,8 @@ Stores a Pulse Particle in the global struct. Doing this is the recommended work
 | _name | String | The Particle's name to be fetched. |
 
 Returns the stored component by name, or undefined if it doesn't exist.
+
+***
 
 ### pulse_store_system
 `pulse_store_system(system,[_override] )`
@@ -160,6 +186,8 @@ Returns the stored component by name, or undefined if it doesn't exist.
 
 Stores a Pulse System in the global struct. Doing this is the recommended workflow for Pulse, and its necessary for importing cache.
 
+***
+
 ### pulse_fetch_system
 `pulse_fetch_system(_name )`
 
@@ -170,6 +198,8 @@ Stores a Pulse System in the global struct. Doing this is the recommended workfl
 | _name | String | The System's name to be fetched. |
 
 Returns the stored component by name, or undefined if it doesn't exist.
+
+***
 
 ### pulse_store_emitter
 `pulse_store_emitter(_emitter,_name,[_override] )`
@@ -185,6 +215,8 @@ Returns the stored component by name, or undefined if it doesn't exist.
 Stores a Pulse Emitter in the global struct.
 Emitters are not required to be stored globally. This is recommended if you wish to have a "parent" emitter, from which to make local copies of. For example, an "explosion" emitter could be stored as a parent, and the local copies could be altered to different sizes to match the source of the explosion.
 
+***
+
 ### pulse_fetch_emitter
 `pulse_fetch_emitter(_name )`
 
@@ -195,3 +227,109 @@ Emitters are not required to be stored globally. This is recommended if you wish
 | _name | String | The Emitter's name to be fetched. |
 
 Returns the stored component by name, or undefined if it doesn't exist.
+
+***
+
+## Exporting
+
+### pulse_export_particle
+`pulse_export_particle(_particle, [file])`
+
+> **Returns:** File path as a string.
+
+| Argument      | Datatype       | Purpose       |
+| ------------- | -------------  |:-------------:|
+| _particle     | Pulse Particle | The particle you wish to export. |
+| file          | String         | The directory and file name to save the particle. If left undefined or the directory is not found, it will open a save dialogue. |
+
+Exports a particle as a .pulsep file.
+
+***
+
+### pulse_export_system
+`pulse_export_system(_system, [file])`
+
+> **Returns:** File path as a string.
+
+| Argument      | Datatype       | Purpose       |
+| ------------- | -------------  |:-------------:|
+| _system     | Pulse System | The system you wish to export. |
+| file          | String         | The directory and file name to save the system. If left undefined or the directory is not found, it will open a save dialogue. |
+
+Exports a system as a .pulses file.
+
+***
+
+### pulse_export_emitter
+`pulse_export_emitter(_emitter,[_export_particle],[_export_system],[_export_path],[file])`
+
+> **Returns:** File path as a string.
+
+| Argument      | Datatype       | Purpose       |
+| ------------- | -------------  |:-------------:|
+| _emitter      | Pulse System   | The system you wish to export. |
+| [_export_particle]| Bool       | Whether to export the particle together with the emitter |
+| [_export_system]  | Bool       | Whether to export the system together with the emitter |
+| [_export_path]    | Bool       | Whether to export the path together with the emitter |
+| [file] |  String | The directory and file name to save the system. If left undefined or the directory is not found, it will open a save dialogue. |
+
+Exports an emitter as a .pulsee file. It has the option to also export the particle, system and path together with the emitter.
+
+***
+
+## Importing
+
+### pulse_import_particle
+`pulse_import_particle(_particle, [file])`
+
+> **Returns:** Reference to the stored particle.
+
+| Argument      | Datatype       | Purpose       |
+| ------------- | -------------  |:-------------:|
+| _particle_file| String         | The directory and file name of the saved particle. |
+| _overwrite    | Bool | Whether to overwrite a particle of the same name if it already exists (true) or not (false). DEFAULT: False |
+
+
+Imports a particle saved as a .pulsep file in the safe directory and stores it. Returns a reference to the global storage.
+
+***
+
+### pulse_import_system
+`pulse_import_system(_system, [file])`
+
+> **Returns:** Reference to the stored system.
+
+| Argument      | Datatype       | Purpose       |
+| ------------- | -------------  |:-------------:|
+| _system_file| String         | The directory and file name of the saved system. |
+| _overwrite    | Bool | Whether to overwrite a particle of the same name if it already exists (true) or not (false). DEFAULT: False |
+
+
+Imports a system saved as a .pulses file in the safe directory and stores it. Returns a reference to the global storage.
+
+***
+
+### pulse_import_emitter
+`pulse_import_emitter(_emitter, [file])`
+
+> **Returns:** Reference to the stored system.
+
+| Argument      | Datatype       | Purpose       |
+| ------------- | -------------  |:-------------:|
+| _emitter_file| String         | The directory and file name of the saved emitter. |
+| _overwrite    | Bool | Whether to overwrite a particle of the same name if it already exists (true) or not (false). DEFAULT: False |
+
+
+Imports a system saved as a .pulses file in the safe directory and stores it. Returns a reference to the global storage.
+
+***
+### pulse_import_cache
+`pulse_import_cache(_cache_file)`
+
+> **Returns:** New cache
+
+| Argument      | Datatype       | Purpose       |
+| ------------- | -------------  |:-------------:|
+| _cache_file| String         | The directory and file name of the saved cache. |
+
+Imports a cache saved as a .pulsec file in the safe directory and stores it. Returns a new cache.
