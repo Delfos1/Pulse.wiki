@@ -1,4 +1,4 @@
 # **Welcome to the Pulse wiki!**
-![Imgur](https://i.imgur.com/bEClwB3.png)
+![Logo](https://i.imgur.com/r1DRzAy.png)
 
 
