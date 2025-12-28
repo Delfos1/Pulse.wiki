@@ -464,6 +464,10 @@ Sets the type of distribution for the frame of the particles' sprite. Min and Ma
 
 Overrides the coloring for the particles using two colors and linking them to another property. The modes that can be used are RGB, HSV or Color Map. RGB will interpolate the color channels, HSV will interpolate the Hue, Saturation and Value of the colors provided. `COLOR_MAP` will read color information from a previously loaded Color Map and lerp that with Color A, depending on the weight (A == 0, Color Map == 1). `COLOR_MAP` will also alter the size of the particle depending on the alpha from the Color Map and the weight ( size unchanged == 0, Color Map Alpha == 1)
 
+| Illustration | Description|
+| ------------- |:-------------:|
+|![GIF](https://i.imgur.com/2KiG3pE.gif)| A linear emitter using the COLOR_MAP mode to sample pixels from a previously loaded color map. |
+
 ***
 
 ## Displacement Maps
